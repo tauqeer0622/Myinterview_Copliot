@@ -1,0 +1,45 @@
+# Environment & Secrets
+.env
+*.env
+!.env.example
+
+# Sessions & Browser Profiles (Cookies / Auth)
+*.session
+*.session-journal
+browser_data/
+*/browser_data/
+chrome_profile/
+*/chrome_profile/
+user_data/
+
+# Databases
+*.db
+*.db.bak
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Logs & Scratch / Debug Screenshots
+*.log
+logs/
+scratch/
+scratch_*.png
+*_engine/*.png
+final_sent_invitations_proof.png
+x_account_status.png
+=
+
+# Harvested Data Exports
+*_engine/*.csv
+*_engine/*.json
+!*_engine/package.json

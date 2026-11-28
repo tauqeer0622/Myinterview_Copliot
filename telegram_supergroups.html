@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Open Telegram Supergroups & Discussion Hubs — MyInterview Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg2: #0d1117;
+      --card: rgba(255, 255, 255, 0.035);
+      --card-h: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-h: rgba(255, 255, 255, 0.2);
+      --telegram: #229ED9;
+      --telegram-h: #1d8bc0;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --purple: #8b5cf6;
+      --purple-bg: rgba(139, 92, 246, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --blue: #3b82f6;
+      --text: #f1f5f9;
+      --text2: #94a3b8;
+      --text3: #64748b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 5rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -50%;
+      background: radial-gradient(ellipse at 15% 15%, rgba(34, 158, 217, 0.12) 0%, transparent 55%),
+                  radial-gradient(ellipse at 85% 85%, rgba(139, 92, 246, 0.08) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(7, 9, 15, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #229ED9, #0088cc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 20px rgba(34, 158, 217, 0.35);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-title span {
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text3);
+    }
+    .header-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-nav {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-nav:hover {
+      background: var(--card-h);
+      color: #fff;
+      border-color: var(--border-h);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 2rem;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(34, 158, 217, 0.12);
+      border: 1px solid rgba(34, 158, 217, 0.35);
+      color: #38bdf8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .notice-card {
+      background: rgba(34, 158, 217, 0.05);
+      border: 1px solid rgba(34, 158, 217, 0.25);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .notice-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    .notice-content h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .notice-content p {
+      font-size: 0.86rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .stat-pill-val {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-pill-lbl {
+      font-size: 0.78rem;
+      color: var(--text2);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .filter-section {
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.9rem 1.2rem 0.9rem 2.85rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--telegram);
+      box-shadow: 0 0 20px rgba(34, 158, 217, 0.25);
+    }
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: var(--text3);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text2);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .pill:hover {
+      background: var(--card-h);
+      color: var(--text);
+    }
+    .pill.active {
+      background: var(--telegram);
+      border-color: var(--telegram);
+      color: #fff;
+      box-shadow: 0 0 15px rgba(34, 158, 217, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .card:hover {
+      background: var(--card-h);
+      border-color: var(--border-h);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(34, 158, 217, 0.15);
+      border: 1px solid rgba(34, 158, 217, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+    .card-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .card-handle {
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #38bdf8;
+      margin-top: 2px;
+    }
+
+    .badge-supergroup {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--green-bg);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      letter-spacing: 0.03em;
+    }
+    .badge-discussion {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--purple-bg);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #c084fc;
+      letter-spacing: 0.03em;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0.7rem 0;
+      font-size: 0.8rem;
+      color: var(--text3);
+    }
+    .card-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: var(--text2);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1.2rem;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #94a3b8;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: auto;
+    }
+    .btn-join {
+      flex: 1;
+      background: var(--telegram);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-join:hover {
+      background: var(--telegram-h);
+      box-shadow: 0 0 20px rgba(34, 158, 217, 0.4);
+      transform: translateY(-1px);
+    }
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #1e293b;
+      border: 1px solid var(--border-h);
+      color: #fff;
+      padding: 0.85rem 1.4rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+    }
+    #toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .batch-bar {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1.2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text2);
+    }
+    .btn-batch {
+      background: rgba(34, 158, 217, 0.15);
+      border: 1px solid rgba(34, 158, 217, 0.35);
+      color: #38bdf8;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+    .btn-batch:hover {
+      background: var(--telegram);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="http://localhost:8080" class="brand">
+      <div class="brand-icon">✈️</div>
+      <div>
+        <div class="brand-title">Public <span>Telegram Supergroups</span> Hub</div>
+        <div class="brand-sub">Curated for 1M+ Candidate Reach &bull; MyInterview Copilot</div>
+      </div>
+    </a>
+    <div class="header-links">
+      <a href="http://localhost:8080" class="btn-nav">⚡ Return to Dashboard</a>
+      <a href="/discord" class="btn-nav">💬 Discord Hub</a>
+      <a href="javascript:void(0)" onclick="copyAllLinks()" class="btn-nav">📋 Copy All Links</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-badge">⚡ 100% Scrapable Member Rosters &bull; Open Supergroups</div>
+      <h1>Direct Join Links for <span>Tech Supergroups & Discussion Chats</span></h1>
+      <p>
+        Click to join these open communities on Telegram. Unlike 1-way broadcast channels which hide subscribers, each open supergroup allows your harvester to extract up to <strong>10,000 verified candidates</strong> into SQLite & CSV.
+      </p>
+    </section>
+
+    <div class="notice-card">
+      <div class="notice-icon">💡</div>
+      <div class="notice-content">
+        <h4>How To Maximize Your Candidate Database to 1,000,000+</h4>
+        <p>
+          Join any of the <strong>Supergroups</strong> below on your Telegram app. When you click <strong>"⚡ Scrape Target Communities Now"</strong> in the Copilot Dashboard, the harvester automatically queries your account dialogs, pulls the open member roster, and saves them with zero duplicates.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-strip">
+      <div class="stat-pill">
+        <div class="stat-pill-val" id="totalGroupsCount">36</div>
+        <div class="stat-pill-lbl">100% Verified Supergroups</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-val">489,303</div>
+        <div class="stat-pill-lbl">Live Probed Member Count</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-val">100% Live Probed</div>
+        <div class="stat-pill-lbl">Zero Fake / Dead Groups</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-val">10,000 / Group</div>
+        <div class="stat-pill-lbl">Max MTProto Limit Per Group</div>
+      </div>
+    </div>
+
+    <!-- Filter & Search -->
+    <div class="filter-section">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by name, handle (@...), or skills (python, dsa, gate, jobs, webdev)..." oninput="filterCards()"/>
+      </div>
+      <div class="category-pills">
+        <div class="pill active" onclick="setCategory('all', this)">All Supergroups (36)</div>
+        <div class="pill" onclick="setCategory('devs', this)">💻 Software &amp; Frameworks (19)</div>
+        <div class="pill" onclick="setCategory('jobs', this)">💼 Jobs &amp; Fresher Drives (5)</div>
+        <div class="pill" onclick="setCategory('interview', this)">🧠 LeetCode &amp; Coding Prep (5)</div>
+        <div class="pill" onclick="setCategory('cloud', this)">☁️ DevOps &amp; Cloud (4)</div>
+        <div class="pill" onclick="setCategory('ai', this)">🤖 Data Science &amp; AI (2)</div>
+        <div class="pill" onclick="setCategory('gate', this)">🎓 CS Students &amp; GATE (1)</div>
+      </div>
+    </div>
+
+    <!-- Batch action bar -->
+    <div class="batch-bar">
+      <span>Showing <strong id="visibleCount">24</strong> open communities ready to join</span>
+      <button class="btn-batch" onclick="openTopFive()">🚀 Open Next 5</button>
+      <button class="btn-batch" style="background:rgba(139,92,246,0.3); border-color:rgba(139,92,246,0.5);" onclick="openNextTen()">⚡ Open Next 10</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="grid" id="groupsGrid"></div>
+  </main>
+
+  <div id="toast">✅ Copied to clipboard!</div>
+
+  <script>
+    const GROUPS = [
+    {
+        "name": "FresherOffCampus Official Community",
+        "handle": "@fresheroffcampus",
+        "link": "https://t.me/fresheroffcampus",
+        "category": "jobs",
+        "badge": "Proven High Yield",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd25",
+        "members": "107,878 real members",
+        "members_count": 107878,
+        "desc": "Proven high-yield community in SQLite database with 107,878 real members.",
+        "topics": [
+            "#verified",
+            "#active-leads",
+            "#community"
+        ]
+    },
+    {
+        "name": "GATE Wallah CS & DA Community",
+        "handle": "@Gwcomsciandinfo",
+        "link": "https://t.me/Gwcomsciandinfo",
+        "category": "gate",
+        "badge": "Proven High Yield",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd25",
+        "members": "76,733 real members",
+        "members_count": 76733,
+        "desc": "Proven high-yield community in SQLite database with 76,733 real members.",
+        "topics": [
+            "#verified",
+            "#active-leads",
+            "#community"
+        ]
+    },
+    {
+        "name": "offcampusjobsindia",
+        "handle": "@offcampusjobsindia",
+        "link": "https://t.me/offcampusjobsindia",
+        "category": "jobs",
+        "badge": "High-Volume Placements",
+        "badgeType": "supergroup",
+        "emoji": "\ud83c\udf93",
+        "members": "67,559 real members",
+        "members_count": 67559,
+        "desc": "Verified active Telegram supergroup with 67,559 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#fresher-jobs",
+            "#offcampus-drive",
+            "#placements",
+            "#hiring"
+        ]
+    },
+    {
+        "name": "All Coding & DSA Community",
+        "handle": "@allcoding1",
+        "link": "https://t.me/allcoding1",
+        "category": "interview",
+        "badge": "Proven High Yield",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd25",
+        "members": "20,594 real members",
+        "members_count": 20594,
+        "desc": "Proven high-yield community in SQLite database with 20,594 real members.",
+        "topics": [
+            "#verified",
+            "#active-leads",
+            "#community"
+        ]
+    },
+    {
+        "name": "devops_ru",
+        "handle": "@devops_ru",
+        "link": "https://t.me/devops_ru",
+        "category": "cloud",
+        "badge": "DevOps & SRE",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd27",
+        "members": "20,078 real members",
+        "members_count": 20078,
+        "desc": "Verified active Telegram supergroup with 20,078 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#devops",
+            "#kubernetes",
+            "#docker",
+            "#ci-cd"
+        ]
+    },
+    {
+        "name": "leetcode_answers",
+        "handle": "@leetcode_answers",
+        "link": "https://t.me/leetcode_answers",
+        "category": "interview",
+        "badge": "LeetCode Solutions",
+        "badgeType": "supergroup",
+        "emoji": "\ud83e\udde0",
+        "members": "18,153 real members",
+        "members_count": 18153,
+        "desc": "Verified active Telegram supergroup with 18,153 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#leetcode",
+            "#weekly-contest",
+            "#dsa",
+            "#algorithms"
+        ]
+    },
+    {
+        "name": "angularDevelopers",
+        "handle": "@angularDevelopers",
+        "link": "https://t.me/angularDevelopers",
+        "category": "devs",
+        "badge": "Angular & TypeScript",
+        "badgeType": "supergroup",
+        "emoji": "\ud83c\udd70\ufe0f",
+        "members": "17,373 real members",
+        "members_count": 17373,
+        "desc": "Verified active Telegram supergroup with 17,373 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#angular",
+            "#typescript",
+            "#rxjs",
+            "#frontend"
+        ]
+    },
+    {
+        "name": "qa_ru",
+        "handle": "@qa_ru",
+        "link": "https://t.me/qa_ru",
+        "category": "devs",
+        "badge": "QA & Test Automation",
+        "badgeType": "supergroup",
+        "emoji": "\ud83e\uddea",
+        "members": "14,165 real members",
+        "members_count": 14165,
+        "desc": "Verified active Telegram supergroup with 14,165 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#qa",
+            "#test-automation",
+            "#selenium",
+            "#testing"
+        ]
+    },
+    {
+        "name": "MegaNaukri Careers & Off-Campus",
+        "handle": "@meganaukri",
+        "link": "https://t.me/meganaukri",
+        "category": "jobs",
+        "badge": "Proven High Yield",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd25",
+        "members": "13,843 real members",
+        "members_count": 13843,
+        "desc": "Proven high-yield community in SQLite database with 13,843 real members.",
+        "topics": [
+            "#verified",
+            "#active-leads",
+            "#community"
+        ]
+    },
+    {
+        "name": "DatascienceChats",
+        "handle": "@DatascienceChats",
+        "link": "https://t.me/DatascienceChats",
+        "category": "ai",
+        "badge": "Data Science & Analytics",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udcca",
+        "members": "13,082 real members",
+        "members_count": 13082,
+        "desc": "Verified active Telegram supergroup with 13,082 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#data-science",
+            "#pandas",
+            "#python",
+            "#machine-learning"
+        ]
+    },
+    {
+        "name": "react_js",
+        "handle": "@react_js",
+        "link": "https://t.me/react_js",
+        "category": "devs",
+        "badge": "React & Next.js",
+        "badgeType": "supergroup",
+        "emoji": "\u269b\ufe0f",
+        "members": "12,954 real members",
+        "members_count": 12954,
+        "desc": "Verified active Telegram supergroup with 12,954 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#reactjs",
+            "#nextjs",
+            "#javascript",
+            "#frontend"
+        ]
+    },
+    {
+        "name": "django",
+        "handle": "@django",
+        "link": "https://t.me/django",
+        "category": "devs",
+        "badge": "Django Web Framework",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udc0d",
+        "members": "11,397 real members",
+        "members_count": 11397,
+        "desc": "Verified active Telegram supergroup with 11,397 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#django",
+            "#drf",
+            "#python-backend",
+            "#orm"
+        ]
+    },
+    {
+        "name": "android_ru",
+        "handle": "@android_ru",
+        "link": "https://t.me/android_ru",
+        "category": "devs",
+        "badge": "Android & Kotlin",
+        "badgeType": "supergroup",
+        "emoji": "\ud83e\udd16",
+        "members": "11,210 real members",
+        "members_count": 11210,
+        "desc": "Verified active Telegram supergroup with 11,210 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#android",
+            "#kotlin",
+            "#mobile-dev",
+            "#jetpack-compose"
+        ]
+    },
+    {
+        "name": "vuejs_ru",
+        "handle": "@vuejs_ru",
+        "link": "https://t.me/vuejs_ru",
+        "category": "devs",
+        "badge": "Vue.js & Nuxt",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udc9a",
+        "members": "11,063 real members",
+        "members_count": 11063,
+        "desc": "Verified active Telegram supergroup with 11,063 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#vuejs",
+            "#nuxt",
+            "#javascript",
+            "#frontend"
+        ]
+    },
+    {
+        "name": "pythontelegrambotgroup",
+        "handle": "@pythontelegrambotgroup",
+        "link": "https://t.me/pythontelegrambotgroup",
+        "category": "devs",
+        "badge": "python-telegram-bot",
+        "badgeType": "supergroup",
+        "emoji": "\ud83e\udd16",
+        "members": "9,885 real members",
+        "members_count": 9885,
+        "desc": "Verified active Telegram supergroup with 9,885 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#python",
+            "#asyncio",
+            "#bots",
+            "#api"
+        ]
+    },
+    {
+        "name": "Arsh Goyal Tech & Placements",
+        "handle": "@goyalarsh",
+        "link": "https://t.me/goyalarsh",
+        "category": "jobs",
+        "badge": "Proven High Yield",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd25",
+        "members": "9,303 scraped candidates",
+        "members_count": 9303,
+        "desc": "Proven high-yield community in SQLite database with 9,303 scraped candidates.",
+        "topics": [
+            "#verified",
+            "#active-leads",
+            "#community"
+        ]
+    },
+    {
+        "name": "nodejs_ru",
+        "handle": "@nodejs_ru",
+        "link": "https://t.me/nodejs_ru",
+        "category": "devs",
+        "badge": "Node.js Backend",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udfe2",
+        "members": "7,580 real members",
+        "members_count": 7580,
+        "desc": "Verified active Telegram supergroup with 7,580 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#nodejs",
+            "#backend",
+            "#express",
+            "#nestjs"
+        ]
+    },
+    {
+        "name": "ios_ru",
+        "handle": "@ios_ru",
+        "link": "https://t.me/ios_ru",
+        "category": "devs",
+        "badge": "iOS & Swift",
+        "badgeType": "supergroup",
+        "emoji": "\ud83c\udf4e",
+        "members": "7,154 real members",
+        "members_count": 7154,
+        "desc": "Verified active Telegram supergroup with 7,154 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#ios",
+            "#swift",
+            "#mobile-apps",
+            "#apple"
+        ]
+    },
+    {
+        "name": "terraform_cloud",
+        "handle": "@terraform_cloud",
+        "link": "https://t.me/terraform_cloud",
+        "category": "cloud",
+        "badge": "Terraform & IaC",
+        "badgeType": "supergroup",
+        "emoji": "\ud83c\udfd7\ufe0f",
+        "members": "7,028 real members",
+        "members_count": 7028,
+        "desc": "Verified active Telegram supergroup with 7,028 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#terraform",
+            "#iac",
+            "#cloud-infra",
+            "#aws"
+        ]
+    },
+    {
+        "name": "pydjango",
+        "handle": "@pydjango",
+        "link": "https://t.me/pydjango",
+        "category": "devs",
+        "badge": "Python & Django",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udc0d",
+        "members": "6,199 real members",
+        "members_count": 6199,
+        "desc": "Verified active Telegram supergroup with 6,199 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#python",
+            "#django",
+            "#backend",
+            "#web"
+        ]
+    },
+    {
+        "name": "thedevs_python",
+        "handle": "@thedevs_python",
+        "link": "https://t.me/thedevs_python",
+        "category": "devs",
+        "badge": "The Devs Python",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udc0d",
+        "members": "4,145 real members",
+        "members_count": 4145,
+        "desc": "Verified active Telegram supergroup with 4,145 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#python",
+            "#fastapi",
+            "#async-python",
+            "#clean-code"
+        ]
+    },
+    {
+        "name": "frontend_ru",
+        "handle": "@frontend_ru",
+        "link": "https://t.me/frontend_ru",
+        "category": "devs",
+        "badge": "Frontend Engineering",
+        "badgeType": "supergroup",
+        "emoji": "\ud83c\udfa8",
+        "members": "3,412 real members",
+        "members_count": 3412,
+        "desc": "Verified active Telegram supergroup with 3,412 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#frontend",
+            "#css",
+            "#html5",
+            "#javascript"
+        ]
+    },
+    {
+        "name": "react_chat",
+        "handle": "@react_chat",
+        "link": "https://t.me/react_chat",
+        "category": "devs",
+        "badge": "React Community",
+        "badgeType": "supergroup",
+        "emoji": "\u269b\ufe0f",
+        "members": "2,871 real members",
+        "members_count": 2871,
+        "desc": "Verified active Telegram supergroup with 2,871 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#react",
+            "#hooks",
+            "#redux",
+            "#web-dev"
+        ]
+    },
+    {
+        "name": "Fresher Job Openings Chat",
+        "handle": "@freshopenings",
+        "link": "https://t.me/freshopenings",
+        "category": "jobs",
+        "badge": "Proven High Yield",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd25",
+        "members": "2,316 real members",
+        "members_count": 2316,
+        "desc": "Proven high-yield community in SQLite database with 2,316 real members.",
+        "topics": [
+            "#verified",
+            "#active-leads",
+            "#community"
+        ]
+    },
+    {
+        "name": "javascript_ru",
+        "handle": "@javascript_ru",
+        "link": "https://t.me/javascript_ru",
+        "category": "devs",
+        "badge": "JavaScript Developers",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udc9b",
+        "members": "2,215 real members",
+        "members_count": 2215,
+        "desc": "Verified active Telegram supergroup with 2,215 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#javascript",
+            "#es6",
+            "#v8",
+            "#web-dev"
+        ]
+    },
+    {
+        "name": "cpwithabhinav",
+        "handle": "@cpwithabhinav",
+        "link": "https://t.me/cpwithabhinav",
+        "category": "interview",
+        "badge": "Abhinav Awasthi CP",
+        "badgeType": "supergroup",
+        "emoji": "\ud83c\udfc6",
+        "members": "2,213 real members",
+        "members_count": 2213,
+        "desc": "Verified active Telegram supergroup with 2,213 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#codeforces",
+            "#cp",
+            "#dsa",
+            "#algorithms"
+        ]
+    },
+    {
+        "name": "golang_ru",
+        "handle": "@golang_ru",
+        "link": "https://t.me/golang_ru",
+        "category": "devs",
+        "badge": "Golang Developers",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udc39",
+        "members": "1,616 real members",
+        "members_count": 1616,
+        "desc": "Verified active Telegram supergroup with 1,616 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#golang",
+            "#microservices",
+            "#concurrency",
+            "#backend"
+        ]
+    },
+    {
+        "name": "dockeren",
+        "handle": "@dockeren",
+        "link": "https://t.me/dockeren",
+        "category": "cloud",
+        "badge": "Docker in English",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udc33",
+        "members": "1,432 real members",
+        "members_count": 1432,
+        "desc": "Verified active Telegram supergroup with 1,432 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#docker",
+            "#containers",
+            "#docker-compose",
+            "#devops"
+        ]
+    },
+    {
+        "name": "dotnet_chat",
+        "handle": "@dotnet_chat",
+        "link": "https://t.me/dotnet_chat",
+        "category": "devs",
+        "badge": ".NET & C# Developers",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd37",
+        "members": "1,261 real members",
+        "members_count": 1261,
+        "desc": "Verified active Telegram supergroup with 1,261 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#dotnet",
+            "#csharp",
+            "#aspnet",
+            "#backend"
+        ]
+    },
+    {
+        "name": "kubernetess",
+        "handle": "@kubernetess",
+        "link": "https://t.me/kubernetess",
+        "category": "cloud",
+        "badge": "Kubernetes in English",
+        "badgeType": "supergroup",
+        "emoji": "\u2638\ufe0f",
+        "members": "925 real members",
+        "members_count": 925,
+        "desc": "Verified active Telegram supergroup with 925 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#kubernetes",
+            "#k8s",
+            "#helm",
+            "#cloud-native"
+        ]
+    },
+    {
+        "name": "typescript_ru",
+        "handle": "@typescript_ru",
+        "link": "https://t.me/typescript_ru",
+        "category": "devs",
+        "badge": "TypeScript Community",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd37",
+        "members": "922 real members",
+        "members_count": 922,
+        "desc": "Verified active Telegram supergroup with 922 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#typescript",
+            "#types",
+            "#javascript",
+            "#frontend"
+        ]
+    },
+    {
+        "name": "nlp_ru",
+        "handle": "@nlp_ru",
+        "link": "https://t.me/nlp_ru",
+        "category": "ai",
+        "badge": "NLP & LLM Hub",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udcac",
+        "members": "687 real members",
+        "members_count": 687,
+        "desc": "Verified active Telegram supergroup with 687 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#nlp",
+            "#llm",
+            "#transformers",
+            "#ai"
+        ]
+    },
+    {
+        "name": "PyDelhi_official",
+        "handle": "@PyDelhi_official",
+        "link": "https://t.me/PyDelhi_official",
+        "category": "devs",
+        "badge": "PyDelhi Community",
+        "badgeType": "supergroup",
+        "emoji": "\ud83c\uddee\ud83c\uddf3",
+        "members": "666 real members",
+        "members_count": 666,
+        "desc": "Verified active Telegram supergroup with 666 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#pydelhi",
+            "#python",
+            "#meetup",
+            "#open-source"
+        ]
+    },
+    {
+        "name": "thedevs_rust",
+        "handle": "@thedevs_rust",
+        "link": "https://t.me/thedevs_rust",
+        "category": "devs",
+        "badge": "The Devs Rust",
+        "badgeType": "supergroup",
+        "emoji": "\ud83e\udd80",
+        "members": "663 real members",
+        "members_count": 663,
+        "desc": "Verified active Telegram supergroup with 663 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#rust",
+            "#systems",
+            "#tokio",
+            "#wasm"
+        ]
+    },
+    {
+        "name": "leetcode_discussion",
+        "handle": "@leetcode_discussion",
+        "link": "https://t.me/leetcode_discussion",
+        "category": "interview",
+        "badge": "LeetCode Discussions",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udca1",
+        "members": "454 real members",
+        "members_count": 454,
+        "desc": "Verified active Telegram supergroup with 454 real members. Active peer discussion and open roster.",
+        "topics": [
+            "#leetcode",
+            "#blind75",
+            "#neetcode",
+            "#interview-prep"
+        ]
+    },
+    {
+        "name": "Coding Interview Prep (FAANG)",
+        "handle": "@FAANG_Preparation",
+        "link": "https://t.me/FAANG_Preparation",
+        "category": "interview",
+        "badge": "Proven High Yield",
+        "badgeType": "supergroup",
+        "emoji": "\ud83d\udd25",
+        "members": "274 active candidates",
+        "members_count": 274,
+        "desc": "Proven high-yield community in SQLite database with 274 active candidates.",
+        "topics": [
+            "#verified",
+            "#active-leads",
+            "#community"
+        ]
+    }
+];
+
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    function renderCards() {
+      const grid = document.getElementById('groupsGrid');
+      const filtered = GROUPS.filter(g => {
+        const matchesCat = (currentCategory === 'all' || g.category === currentCategory);
+        const q = searchQuery.toLowerCase();
+        const matchesSearch = !q || 
+          g.name.toLowerCase().includes(q) || 
+          g.handle.toLowerCase().includes(q) || 
+          g.desc.toLowerCase().includes(q) ||
+          g.topics.some(t => t.toLowerCase().includes(q));
+        return matchesCat && matchesSearch;
+      });
+
+      document.getElementById('visibleCount').innerText = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding:3rem; color:var(--text3);">No supergroups match your search query. Try clearing filters.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(g => `
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <div class="card-title-group">
+                <div class="card-avatar">${g.emoji}</div>
+                <div>
+                  <div class="card-name">${g.name}</div>
+                  <div class="card-handle">${g.handle}</div>
+                </div>
+              </div>
+              <span class="badge-${g.badgeType}">${g.badge}</span>
+            </div>
+            <div class="card-meta">
+              <span>👥 ${g.members}</span>
+              <span>⚡ 10k Capacity</span>
+            </div>
+            <p class="card-desc">${g.desc}</p>
+            <div class="tags">
+              ${g.topics.map(t => `<span class="tag">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="${g.link}" target="_blank" class="btn-join">
+              ✈️ Join on Telegram
+            </a>
+            <button class="btn-copy" onclick="copyLink('${g.link}', this)" title="Copy Link">📋</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderCards();
+    }
+
+    function filterCards() {
+      searchQuery = document.getElementById('searchInput').value;
+      renderCards();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyLink(link, btn) {
+      navigator.clipboard.writeText(link).then(() => {
+        showToast("✅ Copied " + link);
+        const orig = btn.innerText;
+        btn.innerText = "✓";
+        setTimeout(() => btn.innerText = orig, 1500);
+      });
+    }
+
+    function copyAllLinks() {
+      const links = GROUPS.map(g => g.link).join('\n');
+      navigator.clipboard.writeText(links).then(() => {
+        showToast("✅ All " + GROUPS.length + " Telegram links copied to clipboard!");
+      });
+    }
+
+    let openedIndex = 0;
+    function openTopFive() {
+      const toOpen = GROUPS.slice(openedIndex, openedIndex + 5);
+      if (toOpen.length === 0) {
+        openedIndex = 0;
+        showToast("Restarting from the top...");
+        return;
+      }
+      toOpen.forEach(g => window.open(g.link, '_blank'));
+      openedIndex += 5;
+      showToast(`🚀 Opened ${toOpen.length} Telegram groups!`);
+    }
+
+
+    function openNextTen() {
+      const toOpen = GROUPS.slice(openedIndex, openedIndex + 10);
+      if (toOpen.length === 0) {
+        openedIndex = 0;
+        showToast("Restarting from the top...");
+        return;
+      }
+      toOpen.forEach(g => window.open(g.link, '_blank'));
+      openedIndex += 10;
+      showToast(`⚡ Opened ${toOpen.length} Telegram groups!`);
+    }
+
+    // Initial render
+    renderCards();
+  </script>
+</body>
+</html>
+

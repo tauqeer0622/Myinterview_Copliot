@@ -1,0 +1,5 @@
+# ==============================================================================
+# LinkedIn Candidate Outreach Targets (Optional Manual Seed List)
+# Format: LinkedIn Profile URL, Candidate Name (optional), Role/Headline (optional)
+# Lines starting with # are ignored.
+# ==============================================================================

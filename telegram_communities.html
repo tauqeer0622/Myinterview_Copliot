@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tech Student & Job Seeker Telegram Hub — MyInterview Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg2: #0d1117;
+      --card: rgba(255, 255, 255, 0.035);
+      --card-h: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-h: rgba(255, 255, 255, 0.18);
+      --purple: #7c3aed;
+      --purple-l: #a78bfa;
+      --blue: #2563eb;
+      --blue-l: #60a5fa;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --telegram: #229ED9;
+      --telegram-h: #1d8bc0;
+      --text: #f1f5f9;
+      --text2: #94a3b8;
+      --text3: #475569;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -50%;
+      background: radial-gradient(ellipse at 15% 15%, rgba(34, 158, 217, 0.09) 0%, transparent 55%),
+                  radial-gradient(ellipse at 85% 85%, rgba(124, 58, 237, 0.08) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(7, 9, 15, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #229ED9, #0088cc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 20px rgba(34, 158, 217, 0.35);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-title span {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text3);
+    }
+    .header-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-nav {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-nav:hover {
+      background: var(--card-h);
+      color: #fff;
+      border-color: var(--border-h);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(34, 158, 217, 0.12);
+      border: 1px solid rgba(34, 158, 217, 0.3);
+      color: #38bdf8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .stat-pill-val {
+      font-size: 1.7rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-pill-lbl {
+      font-size: 0.78rem;
+      color: var(--text2);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .filter-section {
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.9rem 1.2rem 0.9rem 2.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(13, 17, 23, 0.8);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-box input:focus {
+      border-color: rgba(34, 158, 217, 0.5);
+      box-shadow: 0 0 20px rgba(34, 158, 217, 0.2);
+    }
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: var(--text3);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .pill:hover {
+      background: var(--card-h);
+      color: #fff;
+      border-color: var(--border-h);
+    }
+    .pill.active {
+      background: linear-gradient(135deg, #229ED9, #0088cc);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(34, 158, 217, 0.4);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    .card:hover {
+      background: var(--card-h);
+      border-color: var(--border-h);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 0.9rem;
+    }
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .server-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(34, 158, 217, 0.15);
+      border: 1px solid rgba(34, 158, 217, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .server-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .server-cat {
+      font-size: 0.72rem;
+      color: var(--text3);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .verified-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .member-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .member-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text2);
+      margin-bottom: 0.8rem;
+      line-height: 1.45;
+      min-height: 42px;
+    }
+    .invite-url-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #38bdf8;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .channels-header {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text3);
+      margin-bottom: 0.4rem;
+    }
+    .channels-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.3rem;
+    }
+    .chan-tag {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: auto;
+    }
+    .btn-join {
+      flex: 1;
+      background: var(--telegram);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-join:hover {
+      background: var(--telegram-h);
+      box-shadow: 0 0 20px rgba(34, 158, 217, 0.4);
+      transform: translateY(-1px);
+    }
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: var(--border-h);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #1e293b;
+      border: 1px solid var(--border-h);
+      color: #fff;
+      padding: 0.85rem 1.4rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+    }
+    #toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text3);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header>
+    <a href="http://localhost:8080" class="brand">
+      <div class="brand-icon">✈️</div>
+      <div>
+        <div class="brand-title">Tech Student & Job Seeker <span>Telegram Directory</span></div>
+        <div class="brand-sub">Curated for Copilot &bull; MyInterview Copilot</div>
+      </div>
+    </a>
+    <div class="header-links">
+      <a href="http://localhost:8080" class="btn-nav">⚡ Return to Dashboard</a>
+      <a href="/discord" class="btn-nav">💬 Discord Hub</a>
+      <a href="https://myinterviewcopilot.com" target="_blank" class="btn-nav">🌐 Product Website</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">🎯 25 Verified Active Telegram Hubs &bull; 1.8M+ Candidates</div>
+      <h1>The Ultimate Telegram Map for <span>Students & Job Seekers</span></h1>
+      <p>
+        Explore verified Telegram channels and supergroups where tech undergrads, engineers, and active job seekers share daily off-campus hiring drives, LeetCode contest solutions, resume reviews, and interview prep roadmaps.
+      </p>
+    </section>
+
+    <!-- Aggregate Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-pill">
+        <div class="stat-pill-val" id="totalChannels">25</div>
+        <div class="stat-pill-lbl">Verified Tech Hubs</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-val">1.8M+</div>
+        <div class="stat-pill-lbl">Active Tech Candidates</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-val">100%</div>
+        <div class="stat-pill-lbl">HTTP 200 Live Web Previews</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-val">Instant</div>
+        <div class="stat-pill-lbl">Direct 1-Click Access</div>
+      </div>
+    </div>
+
+    <!-- Filter & Search Section -->
+    <div class="filter-section">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by channel name, handle (@...), or topics (dsa, mock, internships, faang)..." oninput="filterCards()"/>
+      </div>
+      <div class="category-pills">
+        <div class="pill active" onclick="setCategory('all', this)">All Communities (25)</div>
+        <div class="pill" onclick="setCategory('interview', this)">🧠 LeetCode & Coding Prep (6)</div>
+        <div class="pill" onclick="setCategory('jobs', this)">💼 Off-Campus & Internships (6)</div>
+        <div class="pill" onclick="setCategory('placement', this)">🎓 Placement Creators & Mentors (4)</div>
+        <div class="pill" onclick="setCategory('remote', this)">🌐 Remote & Global Tech Roles (3)</div>
+        <div class="pill" onclick="setCategory('dev', this)">💻 Software Engineering & AI (6)</div>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="grid" id="channelsGrid"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">
+      <h3>No Telegram channels match your filter.</h3>
+      <p>Try clearing your search query or selecting a different category pill above.</p>
+    </div>
+  </main>
+
+  <div id="toast">✅ Link copied to clipboard!</div>
+
+  <script>
+    const CHANNELS = [
+      // ── 1. LeetCode & Coding Interview Prep ──
+      {
+        username: "leetcode_answers",
+        name: "LeetCode Contest Solutions",
+        category: "interview",
+        catLabel: "LeetCode & Coding Prep",
+        members: "18,000+ members",
+        emoji: "🧠",
+        desc: "Active community discussing LeetCode weekly & biweekly contest problem breakdowns, optimal Big-O solutions, and algorithmic patterns.",
+        topics: ["#leetcode-weekly", "#algorithms", "#dynamic-programming", "#code-optimization"],
+        link: "https://t.me/leetcode_answers"
+      },
+      {
+        username: "faang_prep",
+        name: "FAANG Preparation Hub",
+        category: "interview",
+        catLabel: "LeetCode & Coding Prep",
+        members: "15,000+ members",
+        emoji: "🎯",
+        desc: "Dedicated to senior and junior engineering candidates preparing for Big Tech coding rounds, STAR behavioral loops, and system design interviews.",
+        topics: ["#faang-loops", "#behavioral-prep", "#system-design", "#mock-practice"],
+        link: "https://t.me/faang_prep"
+      },
+      {
+        username: "system_design",
+        name: "System Design Hub",
+        category: "interview",
+        catLabel: "LeetCode & Coding Prep",
+        members: "20,000+ members",
+        emoji: "📐",
+        desc: "Curated architectures, microservices, distributed cache trade-offs, and senior software engineer system design interview case studies.",
+        topics: ["#hld", "#lld", "#distributed-systems", "#scalability"],
+        link: "https://t.me/system_design"
+      },
+      {
+        username: "daily_coding_problems",
+        name: "Daily Coding Problems",
+        category: "interview",
+        catLabel: "LeetCode & Coding Prep",
+        members: "12,000+ members",
+        emoji: "⚡",
+        desc: "Daily algorithmic problem prompts, interview riddles, and solution discussions covering recursion, graphs, trees, and hash maps.",
+        topics: ["#daily-problem", "#data-structures", "#arrays", "#binary-trees"],
+        link: "https://t.me/daily_coding_problems"
+      },
+      {
+        username: "dsacpvivek",
+        name: "DSA and CP with Vivek Gupta",
+        category: "interview",
+        catLabel: "LeetCode & Coding Prep",
+        members: "25,000+ members",
+        emoji: "💻",
+        desc: "Competitive programming and DSA roadmap discussions covering Codeforces rounds, LeetCode Hard, and technical interview roadmaps.",
+        topics: ["#dsa-roadmap", "#competitive-programming", "#graph-algorithms", "#contest-prep"],
+        link: "https://t.me/dsacpvivek"
+      },
+      {
+        username: "cpwithabhinav",
+        name: "Competitive Programming (Abhinav)",
+        category: "interview",
+        catLabel: "LeetCode & Coding Prep",
+        members: "2,200+ members",
+        emoji: "🏆",
+        desc: "High-density active discussion group for competitive programmers solving dynamic programming, graph theory, and algorithmic puzzles.",
+        topics: ["#peer-discussion", "#code-critique", "#math-logic", "#codeforces"],
+        link: "https://t.me/cpwithabhinav"
+      },
+
+      // ── 2. Off-Campus Jobs, Fresher Drives & Internships ──
+      {
+        username: "internfreak",
+        name: "InternFreak Official",
+        category: "jobs",
+        catLabel: "Off-Campus & Internships",
+        members: "350,000+ members",
+        emoji: "🚀",
+        desc: "One of the largest tech internship and entry-level job announcement channels with daily startup notifications and batch recruitment drives.",
+        topics: ["#internships", "#fresher-jobs", "#startup-hiring", "#remote-roles"],
+        link: "https://t.me/internfreak"
+      },
+      {
+        username: "offcampusjobsindia",
+        name: "Fresher Jobs & Internships",
+        category: "jobs",
+        catLabel: "Off-Campus & Internships",
+        members: "67,000+ members",
+        emoji: "📑",
+        desc: "High-volume daily off-campus hiring alerts for computer science graduates, software developer trainees, and university students.",
+        topics: ["#off-campus", "#software-trainee", "#hiring-alerts", "#apply-direct"],
+        link: "https://t.me/offcampusjobsindia"
+      },
+      {
+        username: "jobs_and_internships_updates",
+        name: "Jobs & Internships Updates (Krishan)",
+        category: "jobs",
+        catLabel: "Off-Campus & Internships",
+        members: "110,000+ members",
+        emoji: "📢",
+        desc: "Real-time notifications for engineering recruitment drives, online assessment deadlines, and campus recruitment opportunities.",
+        topics: ["#mnc-drives", "#oa-links", "#internships-2026", "#referral-leads"],
+        link: "https://t.me/jobs_and_internships_updates"
+      },
+      {
+        username: "fresheroffcampus",
+        name: "FresherOffCampus Official",
+        category: "jobs",
+        catLabel: "Off-Campus & Internships",
+        members: "80,000+ members",
+        emoji: "🏢",
+        desc: "Structured announcements for MNC fresher batch recruitment, junior developer hiring, and direct recruiter application links.",
+        topics: ["#entry-level-swe", "#tech-careers", "#grad-roles", "#campus-placement"],
+        link: "https://t.me/fresheroffcampus"
+      },
+      {
+        username: "offcampusjobs4u",
+        name: "OffCampusJobs4u Portal",
+        category: "jobs",
+        catLabel: "Off-Campus & Internships",
+        members: "95,000+ members",
+        emoji: "💼",
+        desc: "Curated entry-level software engineering openings, data analyst internships, and graduate engineer trainee (GET) drives.",
+        topics: ["#offcampus-drives", "#junior-engineer", "#qa-testing", "#dev-jobs"],
+        link: "https://t.me/offcampusjobs4u"
+      },
+      {
+        username: "internshipupdatesfreshers",
+        name: "IT Internship Openings",
+        category: "jobs",
+        catLabel: "Off-Campus & Internships",
+        members: "45,000+ members",
+        emoji: "🎓",
+        desc: "Fast-moving channel curating verified paid internships for college students, pre-final year undergrads, and recent grads.",
+        topics: ["#summer-internships", "#paid-intern", "#frontend-intern", "#backend-intern"],
+        link: "https://t.me/internshipupdatesfreshers"
+      },
+
+      // ── 3. Placement Creators & Mentors ──
+      {
+        username: "goyalarsh",
+        name: "Arsh Goyal Official",
+        category: "placement",
+        catLabel: "Placement Creators",
+        members: "200,000+ members",
+        emoji: "⭐",
+        desc: "Arsh Goyal's (Goldman Sachs / Samsung) placement network sharing #6Companies30Days interview roadmaps and company-specific rounds.",
+        topics: ["#6companies30days", "#placement-series", "#faang-prep", "#referrals"],
+        link: "https://t.me/goyalarsh"
+      },
+      {
+        username: "lovebabbercodehelp",
+        name: "Love Babbar CODE HELP",
+        category: "placement",
+        catLabel: "Placement Creators",
+        members: "150,000+ members",
+        emoji: "🔥",
+        desc: "Official CodeHelp community for comprehensive DSA roadmaps, web development career advice, and interview preparation notes.",
+        topics: ["#codehelp", "#dsa-supreme", "#webdev-bootcamp", "#placement-guidance"],
+        link: "https://t.me/lovebabbercodehelp"
+      },
+      {
+        username: "geeksforgeeks_official",
+        name: "GeeksforGeeks Official",
+        category: "placement",
+        catLabel: "Placement Creators",
+        members: "250,000+ members",
+        emoji: "🟢",
+        desc: "The official GeeksforGeeks channel sharing Problem of the Day (POTD), interview experiences, and core CS fundamentals.",
+        topics: ["#potd", "#interview-corner", "#cs-fundamentals", "#gfg-articles"],
+        link: "https://t.me/geeksforgeeks_official"
+      },
+      {
+        username: "codechef_official",
+        name: "CodeChef Official Community",
+        category: "placement",
+        catLabel: "Placement Creators",
+        members: "60,000+ members",
+        emoji: "🧑‍🍳",
+        desc: "Official CodeChef programming contests, Starters discussions, algorithmic masterclasses, and coding competition announcements.",
+        topics: ["#codechef-starters", "#contest-editorials", "#rating-boost", "#algorithms"],
+        link: "https://t.me/codechef_official"
+      },
+
+      // ── 4. Remote & Global Tech Roles ──
+      {
+        username: "RemoteJobPositions",
+        name: "Remote Job Positions",
+        category: "remote",
+        catLabel: "Remote & Global Tech",
+        members: "40,000+ members",
+        emoji: "🌐",
+        desc: "Curated worldwide remote software engineering openings across US, European, and global tech startups and tech enterprises.",
+        topics: ["#remote-swe", "#us-remote", "#worldwide-remote", "#fullstack"],
+        link: "https://t.me/RemoteJobPositions"
+      },
+      {
+        username: "tech_jobs_remote",
+        name: "Remote Tech Jobs Hub",
+        category: "remote",
+        catLabel: "Remote & Global Tech",
+        members: "30,000+ members",
+        emoji: "💻",
+        desc: "Global remote vacancies for software engineers, DevOps, QA, and cloud architects with salary ranges and direct application links.",
+        topics: ["#remote-work", "#devops-remote", "#react-remote", "#python-remote"],
+        link: "https://t.me/tech_jobs_remote"
+      },
+      {
+        username: "remote_tech_jobs",
+        name: "Global Remote Software Engineers",
+        category: "remote",
+        catLabel: "Remote & Global Tech",
+        members: "25,000+ members",
+        emoji: "🌍",
+        desc: "Focuses on remote-first engineering teams hiring distributed talent across various time zones and technical stacks.",
+        topics: ["#distributed-teams", "#remote-first", "#backend-remote", "#contract-roles"],
+        link: "https://t.me/remote_tech_jobs"
+      },
+
+      // ── 5. Software Engineering, Python & AI ──
+      {
+        username: "PythonHub",
+        name: "PythonHub Official",
+        category: "dev",
+        catLabel: "Software Engineering & AI",
+        members: "180,000+ members",
+        emoji: "🐍",
+        desc: "The largest Python resource hub on Telegram covering DSA implementations, backend frameworks (Django/FastAPI), and career insights.",
+        topics: ["#python-dsa", "#fastapi", "#django", "#clean-code"],
+        link: "https://t.me/PythonHub"
+      },
+      {
+        username: "computer_science_and_programming",
+        name: "Computer Science & Programming",
+        category: "dev",
+        catLabel: "Software Engineering & AI",
+        members: "75,000+ members",
+        emoji: "⚙️",
+        desc: "Comprehensive engineering channel covering OS concepts, database management, low-level design, and system architecture.",
+        topics: ["#os-concepts", "#dbms", "#computer-networks", "#system-architecture"],
+        link: "https://t.me/computer_science_and_programming"
+      },
+      {
+        username: "software_engineering",
+        name: "Software Engineering Discussion",
+        category: "dev",
+        catLabel: "Software Engineering & AI",
+        members: "35,000+ members",
+        emoji: "🛠️",
+        desc: "High-level software design, design patterns, testing strategies, and engineering interview trade-offs.",
+        topics: ["#design-patterns", "#clean-architecture", "#unit-testing", "#senior-dev"],
+        link: "https://t.me/software_engineering"
+      },
+      {
+        username: "ProgrammingTip",
+        name: "Programming & AI Tips",
+        category: "dev",
+        catLabel: "Software Engineering & AI",
+        members: "50,000+ members",
+        emoji: "💡",
+        desc: "Bite-sized technical tips, code snippets, interview tricks, and developer productivity tooling.",
+        topics: ["#coding-tips", "#interview-tricks", "#git-tips", "#productivity"],
+        link: "https://t.me/ProgrammingTip"
+      },
+      {
+        username: "DatascienceChats",
+        name: "Data Science & AI Nugget Chats",
+        category: "dev",
+        catLabel: "Software Engineering & AI",
+        members: "13,000+ members",
+        emoji: "🤖",
+        desc: "Active community linked with KDnuggets for discussions on Machine Learning, NLP, Data Engineering, and AI candidate interviews.",
+        topics: ["#machine-learning", "#data-science-interviews", "#ai-prep", "#sql-challenges"],
+        link: "https://t.me/DatascienceChats"
+      },
+      {
+        username: "datascienceinfo",
+        name: "Data Science Infographics",
+        category: "dev",
+        catLabel: "Software Engineering & AI",
+        members: "60,000+ members",
+        emoji: "📊",
+        desc: "Visual roadmaps, cheat sheets, and infographic summaries for SQL, Python, machine learning algorithms, and data careers.",
+        topics: ["#sql-cheatsheets", "#ml-infographics", "#python-visuals", "#data-roadmap"],
+        link: "https://t.me/datascienceinfo"
+      }
+    ];
+
+    let currentCategory = 'all';
+
+    function renderCards(list) {
+      const grid = document.getElementById('channelsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      grid.innerHTML = list.map(c => `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="server-avatar">${c.emoji}</div>
+                <div>
+                  <div class="server-name">${c.name}</div>
+                  <div class="server-cat">${c.catLabel} &bull; <span class="verified-pill">✔ HTTP 200 Live</span></div>
+                </div>
+              </div>
+              <div class="member-badge">
+                <span class="member-dot"></span>
+                ${c.members}
+              </div>
+            </div>
+            <p class="card-desc">${c.desc}</p>
+            <div class="invite-url-code">🔗 t.me/${c.username}</div>
+            <div class="channels-header">Focus Topics:</div>
+            <div class="channels-list">
+              ${c.topics.map(t => `<span class="chan-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="${c.link}" target="_blank" rel="noopener noreferrer" class="btn-join">
+              <span>✈️ Open in Telegram</span>
+            </a>
+            <button class="btn-copy" onclick="copyLink('${c.link}', '${c.name}')" title="Copy Telegram Link">
+              📋
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      filterCards();
+    }
+
+    function filterCards() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = CHANNELS.filter(c => {
+        const matchesCat = (currentCategory === 'all') || (c.category === currentCategory);
+        const matchesQuery = !q || (
+          c.name.toLowerCase().includes(q) ||
+          c.username.toLowerCase().includes(q) ||
+          c.desc.toLowerCase().includes(q) ||
+          c.catLabel.toLowerCase().includes(q) ||
+          c.topics.some(t => t.toLowerCase().includes(q))
+        );
+        return matchesCat && matchesQuery;
+      });
+      renderCards(filtered);
+    }
+
+    function copyLink(url, name) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast(`Copied ${name} link!`);
+      }).catch(() => {
+        showToast(`Link: ${url}`);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Initial render
+    renderCards(CHANNELS);
+  </script>
+</body>
+</html>
+

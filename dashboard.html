@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyInterview Copilot — Multi-Platform Command Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg2: #0d1117;
+      --card: rgba(255, 255, 255, 0.035);
+      --card-h: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.07);
+      --border-h: rgba(255, 255, 255, 0.16);
+      --purple: #7c3aed;
+      --purple-l: #a78bfa;
+      --purple-g: rgba(124, 58, 237, 0.28);
+      --blue: #2563eb;
+      --blue-l: #60a5fa;
+      --blue-g: rgba(37, 99, 235, 0.25);
+      --red: #dc2626;
+      --red-l: #f87171;
+      --red-g: rgba(220, 38, 38, 0.35);
+      --green: #10b981;
+      --green-l: #34d399;
+      --green-g: rgba(16, 185, 129, 0.35);
+      --amber: #d97706;
+      --amber-l: #fbbf24;
+      --text: #f1f5f9;
+      --text2: #94a3b8;
+      --text3: #475569;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -50%;
+      background: radial-gradient(ellipse at 15% 15%, rgba(124, 58, 237, 0.08) 0%, transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(37, 99, 235, 0.08) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-h); border-radius: 4px; }
+
+    /* ── Auth Lock Screen Overlay ────────────────────────────────── */
+    #authOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 15, 0.94);
+      backdrop-filter: blur(28px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #authOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 2.5rem 2rem;
+      background: var(--bg2);
+      border: 1px solid var(--border-h);
+      border-radius: 20px;
+      box-shadow: 0 0 50px rgba(124, 58, 237, 0.15);
+      text-align: center;
+      animation: zoomIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .auth-logo-mark {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 1.25rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 0 25px var(--purple-g);
+    }
+    .auth-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+    .auth-sub {
+      font-size: 0.82rem;
+      color: var(--text2);
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+    .auth-input-wrap {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .auth-input {
+      width: 100%;
+      padding: 0.85rem 2.8rem 0.85rem 1rem;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .auth-input:focus {
+      border-color: var(--purple-l);
+      box-shadow: 0 0 15px var(--purple-g);
+    }
+    .auth-eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text3);
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .auth-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 20px var(--purple-g);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .auth-btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .auth-error {
+      color: var(--red-l);
+      font-size: 0.8rem;
+      margin-bottom: 0.85rem;
+      min-height: 1.2rem;
+    }
+
+    /* ── Header ──────────────────────────────────────────────────── */
+    #header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: 68px;
+      background: rgba(7, 9, 15, 0.85);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 20px var(--purple-g);
+    }
+    .logo-name {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .logo-name span {
+      background: linear-gradient(90deg, var(--purple-l), var(--blue-l));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    /* ── Master & Platform Toggle Switches ───────────────────────── */
+    .engine-toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+      cursor: pointer;
+    }
+    .engine-toggle {
+      position: relative;
+      width: 58px;
+      height: 30px;
+      border-radius: 999px;
+      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      display: inline-block;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+    }
+    /* Running: Green */
+    .engine-toggle.running {
+      background: var(--green);
+      border-color: #059669;
+      box-shadow: 0 0 16px var(--green-g);
+    }
+    .engine-toggle.running .toggle-handle {
+      transform: translateX(28px);
+      background: #ffffff;
+    }
+    /* Stopped: Red */
+    .engine-toggle.stopped, .engine-toggle.paused {
+      background: var(--red);
+      border-color: #b91c1c;
+      box-shadow: 0 0 16px var(--red-g);
+    }
+    .engine-toggle.stopped .toggle-handle, .engine-toggle.paused .toggle-handle {
+      transform: translateX(2px);
+      background: #ffffff;
+    }
+    .toggle-handle {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+    .toggle-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      min-width: 65px;
+    }
+    .toggle-label.running { color: var(--green-l); }
+    .toggle-label.stopped { color: var(--red-l); }
+
+    .btn {
+      padding: 7px 15px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: var(--card-h);
+      border-color: var(--border-h);
+    }
+    .btn-login {
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      color: var(--blue-l);
+    }
+    .btn-login:hover {
+      background: rgba(37, 99, 235, 0.3);
+    }
+    #btnLogout {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      background: rgba(220, 38, 38, 0.1);
+      color: var(--red-l);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    #btnLogout:hover {
+      background: rgba(220, 38, 38, 0.25);
+    }
+
+    #btnDiscord {
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(88, 101, 242, 0.4);
+      background: rgba(88, 101, 242, 0.15);
+      color: #9ba4f9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    #btnDiscord:hover {
+      background: rgba(88, 101, 242, 0.3);
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(88, 101, 242, 0.35);
+    }
+
+    #btnTelegram {
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 158, 217, 0.4);
+      background: rgba(34, 158, 217, 0.15);
+      color: #38bdf8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    #btnTelegram:hover {
+      background: rgba(34, 158, 217, 0.3);
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(34, 158, 217, 0.35);
+    }
+
+    /* ── Main Layout ─────────────────────────────────────────────── */
+    #main {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .stat:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-h);
+      background: var(--card-h);
+    }
+    .stat::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      border-radius: 18px 18px 0 0;
+    }
+    .stat.c-x::after { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    .stat.c-fb::after { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+    .stat.c-reddit::after { background: linear-gradient(90deg, #f97316, #ef4444); }
+    .stat.c-li::after { background: linear-gradient(90deg, #0a66c2, #0077b5); }
+    .stat.c-discord::after { background: linear-gradient(90deg, #5865F2, #7c3aed); }
+    .stat.c-tg::after { background: linear-gradient(90deg, #229ed9, #0088cc); }
+    .stat.c-ig::after { background: linear-gradient(90deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+
+    .intent-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill-mock { background: rgba(124, 58, 237, 0.18); color: #c4b5fd; border: 1px solid rgba(124, 58, 237, 0.35); }
+    .pill-resume { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-oa { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .pill-other { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .stat-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-val {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+    .stat-max {
+      color: var(--text3);
+      font-size: 1rem;
+    }
+    .stat-activity {
+      font-size: 0.78rem;
+      color: var(--text2);
+      margin-top: 0.6rem;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ── Tabs Navigation ─────────────────────────────────────────── */
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 1.75rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      width: fit-content;
+    }
+    .tab {
+      padding: 8px 22px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text3);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .tab.on {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: #fff;
+      box-shadow: 0 0 16px var(--purple-g);
+    }
+    .pane { display: none; }
+    .pane.on { display: block; animation: fadeUp 0.25s ease both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Panels & Tables ─────────────────────────────────────────── */
+    .panel {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--text3); font-weight: 700; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-success { background: rgba(16, 185, 129, 0.15); color: var(--green-l); }
+    .badge-failed { background: rgba(220, 38, 38, 0.15); color: var(--red-l); }
+    .badge-dry { background: rgba(37, 99, 235, 0.15); color: var(--blue-l); }
+
+    /* Traceable Link Pill */
+    .trace-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: rgba(37, 99, 235, 0.14);
+      color: #60a5fa;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      transition: all 0.2s;
+    }
+    .trace-link:hover {
+      background: rgba(37, 99, 235, 0.3);
+      border-color: #93c5fd;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+    }
+    .trace-link-empty {
+      color: var(--text3);
+      font-size: 0.75rem;
+      font-style: italic;
+    }
+
+    /* ── Human-in-the-Loop Review Cards ─────────────────────────── */
+    .draft-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s;
+    }
+    .draft-card:hover {
+      border-color: rgba(29, 155, 240, 0.4);
+    }
+    .draft-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .draft-tweet-quote {
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid #1d9bf0;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--text2);
+      line-height: 1.4;
+    }
+    .draft-textarea {
+      width: 100%;
+      min-height: 60px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-family: inherit;
+      resize: vertical;
+      line-height: 1.4;
+      box-sizing: border-box;
+    }
+    .draft-textarea:focus {
+      outline: none;
+      border-color: #1d9bf0;
+      box-shadow: 0 0 8px rgba(29, 155, 240, 0.3);
+    }
+    .draft-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .btn-approve {
+      background: #059669;
+      color: white;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-approve:hover {
+      background: #10b981;
+      transform: translateY(-1px);
+    }
+    .btn-dismiss {
+      background: rgba(220, 38, 38, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-dismiss:hover {
+      background: rgba(220, 38, 38, 0.3);
+      color: #ffffff;
+    }
+
+    .log-box {
+      background: #04060a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      max-height: 280px;
+      overflow-y: auto;
+      line-height: 1.6;
+      color: #94a3b8;
+    }
+    .log-entry { margin-bottom: 0.2rem; }
+    .log-INFO { color: var(--blue-l); }
+    .log-SUCCESS { color: var(--green-l); }
+    .log-WARN { color: var(--amber-l); }
+    .log-ERROR { color: var(--red-l); }
+
+    /* ── Pagination Component (20 per page) ──────────────────────── */
+    .pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text2);
+    }
+    .pagination-info {
+      font-weight: 500;
+      color: var(--text2);
+    }
+    .pagination-info strong {
+      color: var(--text);
+    }
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pagination-pages {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .page-btn {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      color: var(--text2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .page-btn:hover:not(:disabled) {
+      background: var(--bg4);
+      color: var(--text);
+      border-color: var(--border-light);
+    }
+    .page-btn.active {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 10px var(--purple-g);
+      font-weight: 700;
+    }
+    .page-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Password Lock Screen Overlay ──────────────────────────── -->
+  <div id="authOverlay">
+    <div class="auth-card">
+      <div class="auth-logo-mark">🎯</div>
+      <div class="auth-title">MyInterview Copilot</div>
+      <div class="auth-sub">Growth Command Center is restricted. Enter Admin Password to continue.</div>
+      <form onsubmit="event.preventDefault(); submitLogin();">
+        <div class="auth-input-wrap">
+          <input type="password" id="authPassword" class="auth-input" placeholder="Admin password..." autofocus autocomplete="current-password"/>
+          <button type="button" class="auth-eye" onclick="togglePassword()">👁️</button>
+        </div>
+        <div class="auth-error" id="authError"></div>
+        <button type="submit" class="auth-btn" id="btnAuthSubmit">🔓 Unlock Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Header ────────────────────────────────────────────────── -->
+  <header id="header">
+    <div class="logo">
+      <div class="logo-mark">🎯</div>
+      <div class="logo-name">MyInterview <span>Copilot</span></div>
+    </div>
+    <div class="header-right">
+      <a href="/discord" target="_blank" id="btnDiscord" title="Open Discord Communities Directory">💬 Discord Directory</a>
+      <a href="/telegram" target="_blank" id="btnTelegram" title="Open Telegram Communities Directory">✈️ Telegram Directory</a>
+      <a href="/supergroups" target="_blank" id="btnSupergroups" title="Open High-Yield Telegram Supergroups">🚀 Telegram Supergroups</a>
+      <!-- Master Engine Toggle (Start/Stop All) -->
+      <div class="engine-toggle-wrap" onclick="toggleMasterEngines()" title="Click to toggle all engines ON/OFF">
+        <div class="engine-toggle stopped" id="masterToggle">
+          <div class="toggle-handle"></div>
+        </div>
+        <span class="toggle-label stopped" id="masterToggleLabel">ALL ENGINES OFF</span>
+      </div>
+
+      <a href="https://myinterviewcopilot.com" target="_blank" class="btn">🌐 Website</a>
+      <button type="button" id="btnLogout" onclick="logoutAdmin()" title="Lock dashboard & logout">🚪 Logout</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Top 3 Stat Cards with Individual Toggles -->
+    <div class="stats">
+      <!-- X / Twitter -->
+      <div class="stat c-x">
+        <div class="stat-top">
+          <div class="stat-title">𝕏 / Twitter</div>
+          <!-- Toggle X -->
+          <div class="engine-toggle-wrap" onclick="toggleEngine('x')" title="Toggle 𝕏 Engine ON/OFF">
+            <div class="engine-toggle stopped" id="xToggle">
+              <div class="toggle-handle"></div>
+            </div>
+            <span class="toggle-label stopped" id="xToggleLabel">STOPPED</span>
+          </div>
+        </div>
+        <div>
+          <span class="stat-val" id="xCommentsToday">0</span>
+          <span class="stat-max">/ <span id="xDailyLimit">4</span> replies</span>
+        </div>
+        <div class="stat-activity" id="xActivity">Idle</div>
+      </div>
+
+      <!-- Facebook -->
+      <div class="stat c-fb">
+        <div class="stat-top">
+          <div class="stat-title">📘 Facebook</div>
+          <!-- Toggle Facebook -->
+          <div class="engine-toggle-wrap" onclick="toggleEngine('facebook')" title="Toggle Facebook Engine ON/OFF">
+            <div class="engine-toggle stopped" id="fbToggle">
+              <div class="toggle-handle"></div>
+            </div>
+            <span class="toggle-label stopped" id="fbToggleLabel">STOPPED</span>
+          </div>
+        </div>
+        <div>
+          <span class="stat-val" id="fbCommentsToday">0</span>
+          <span class="stat-max">/ <span id="fbDailyLimit">3</span> comments</span>
+        </div>
+        <div class="stat-activity" id="fbActivity">Idle</div>
+      </div>
+
+      <!-- Reddit -->
+      <div class="stat c-reddit">
+        <div class="stat-top">
+          <div class="stat-title">🔴 Reddit</div>
+          <!-- Toggle Reddit -->
+          <div class="engine-toggle-wrap" onclick="toggleEngine('reddit')" title="Toggle Reddit Engine ON/OFF">
+            <div class="engine-toggle stopped" id="redditToggle">
+              <div class="toggle-handle"></div>
+            </div>
+            <span class="toggle-label stopped" id="redditToggleLabel">STOPPED</span>
+          </div>
+        </div>
+        <div>
+          <span class="stat-val" id="redditCommentsToday">0</span>
+          <span class="stat-max">/ <span id="redditDailyLimit">20</span> comments</span>
+        </div>
+        <div class="stat-activity" id="redditActivity">Idle</div>
+      </div>
+
+      <!-- LinkedIn -->
+      <div class="stat c-li">
+        <div class="stat-top">
+          <div class="stat-title">💼 LinkedIn Candidates</div>
+          <!-- Toggle LinkedIn -->
+          <div class="engine-toggle-wrap" onclick="toggleEngine('linkedin')" title="Toggle LinkedIn Engine ON/OFF">
+            <div class="engine-toggle stopped" id="liToggle">
+              <div class="toggle-handle"></div>
+            </div>
+            <span class="toggle-label stopped" id="liToggleLabel">STOPPED</span>
+          </div>
+        </div>
+        <div>
+          <span class="stat-val" id="liTotalLeadsCount">0</span>
+          <span class="stat-max">candidates (<span id="liCommentsToday">0</span>/<span id="liDailyLimit">15</span> outreach)</span>
+        </div>
+        <div class="stat-activity" id="liActivity">Idle</div>
+      </div>
+
+      <!-- Discord Candidate Harvester -->
+      <div class="stat c-discord">
+        <div class="stat-top">
+          <div class="stat-title">💬 Discord Leads</div>
+          <!-- Toggle Discord -->
+          <div class="engine-toggle-wrap" onclick="toggleEngine('discord')" title="Toggle Discord Candidate Harvester ON/OFF">
+            <div class="engine-toggle stopped" id="discordToggle">
+              <div class="toggle-handle"></div>
+            </div>
+            <span class="toggle-label stopped" id="discordToggleLabel">STOPPED</span>
+          </div>
+        </div>
+        <div>
+          <span class="stat-val" id="discordLeadsCount">0</span>
+          <span class="stat-max">leads / <span id="discordUsersCount">0</span> users</span>
+        </div>
+        <div class="stat-activity" id="discordActivity">Idle</div>
+      </div>
+
+      <!-- Telegram Candidate Harvester -->
+      <div class="stat c-tg">
+        <div class="stat-top">
+          <div class="stat-title">✈️ Telegram Leads</div>
+          <!-- Toggle Telegram -->
+          <div class="engine-toggle-wrap" onclick="toggleEngine('telegram')" title="Toggle Telegram Candidate Harvester ON/OFF">
+            <div class="engine-toggle stopped" id="tgToggle">
+              <div class="toggle-handle"></div>
+            </div>
+            <span class="toggle-label stopped" id="tgToggleLabel">STOPPED</span>
+          </div>
+        </div>
+        <div>
+          <span class="stat-val" id="tgLeadsCount">0</span>
+          <span class="stat-max">leads / <span id="tgUsersCount">0</span> users</span>
+        </div>
+        <div class="stat-activity" id="tgActivity">Idle</div>
+      </div>
+
+      <!-- Instagram Engine -->
+      <div class="stat c-ig">
+        <div class="stat-top">
+          <div class="stat-title">📸 Instagram</div>
+          <!-- Toggle Instagram -->
+          <div class="engine-toggle-wrap" onclick="toggleEngine('instagram')" title="Toggle Instagram Engine ON/OFF">
+            <div class="engine-toggle stopped" id="igToggle">
+              <div class="toggle-handle"></div>
+            </div>
+            <span class="toggle-label stopped" id="igToggleLabel">STOPPED</span>
+          </div>
+        </div>
+        <div>
+          <span class="stat-val" id="igCommentsToday">0</span>
+          <span class="stat-max">/ <span id="igDailyLimit">12</span> comments</span>
+        </div>
+        <div class="stat-activity" id="igActivity">Idle</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tab Bar -->
+    <div class="tab-bar">
+      <div class="tab on" onclick="setTab('paneX', this)">𝕏 (Twitter) Engine</div>
+      <div class="tab" onclick="setTab('paneFB', this)">Facebook Engine</div>
+      <div class="tab" onclick="setTab('paneReddit', this)">Reddit Engine</div>
+      <div class="tab" onclick="setTab('paneLinkedIn', this)">LinkedIn Engine</div>
+      <div class="tab" onclick="setTab('paneDiscord', this)">💬 Discord Harvester</div>
+      <div class="tab" onclick="setTab('paneTelegram', this)">✈️ Telegram Harvester</div>
+      <div class="tab" onclick="setTab('paneIG', this)">📸 Instagram Engine</div>
+      <div class="tab" onclick="setTab('paneComments', this)">Curated Advice (50)</div>
+    </div>
+
+    <!-- ── Tab 1: 𝕏 (Twitter) ─────────────────────────────────── -->
+    <div class="pane on" id="paneX">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">𝕏 Discussion Reply Controls</div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleEngine('x')">
+              <div class="engine-toggle stopped" id="xPanelToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="xPanelToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn btn-login" onclick="openLoginHelper('x')">🌐 Open Visible X Login</button>
+            <button class="btn" onclick="testAction('x', 'reply-now')">⚡ Test Dry-Run Reply</button>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5;">
+          Monitors tech career threads matching keywords: <code>interview prep, coding interview, system design, leetcode, behavioral questions</code>. Replies only to threads with ≤ 15 replies to guarantee top comment placement.
+        </p>
+      </div>
+
+      <!-- ── 𝕏 Human-in-the-Loop Review Queue ──────────────────── -->
+      <div class="panel" style="border:1px solid rgba(29, 155, 240, 0.35); background:rgba(29, 155, 240, 0.03);">
+        <div class="panel-head">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="panel-title" style="color:#1d9bf0;">🛡️ 𝕏 Human-in-the-Loop Review Queue</div>
+            <span class="badge badge-success" id="xPendingBadge" style="display:none; font-size:0.72rem;">0 Pending</span>
+          </div>
+          <button class="btn" onclick="loadXPendingDrafts()">↻ Refresh Drafts</button>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); margin-bottom:12px; line-height:1.4;">
+          Drafts generated by AI/contextual matching wait here for your 1-click review. You can edit text before posting. Approving custom replies guarantees zero "Show probable spam" flags.
+        </p>
+        <div id="xPendingContainer">
+          <div style="text-align:center; padding:18px; color:var(--text3); font-size:0.85rem;">
+            Loading review queue...
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Recent 𝕏 Candidate Replies & Traceable Links</div>
+          <button class="btn" onclick="loadXComments()">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Author</th>
+                <th>Context / Reply Generated</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+                <th>Traceable Link</th>
+              </tr>
+            </thead>
+            <tbody id="xCommentsBody">
+              <tr><td colspan="5" style="text-align:center; color:var(--text3);">No replies logged yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Live 𝕏 Engine Logs</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label style="font-size:0.75rem; color:var(--text2); display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="xAutoScroll" checked/> Auto-scroll
+            </label>
+            <button class="btn" onclick="loadXLogs()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="log-box" id="xLogs">Loading logs...</div>
+      </div>
+    </div>
+
+    <!-- ── Tab 2: Facebook ──────────────────────────────────────── -->
+    <div class="pane" id="paneFB">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Facebook Discussion Commenting Controls</div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleEngine('facebook')">
+              <div class="engine-toggle stopped" id="fbPanelToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="fbPanelToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn btn-login" onclick="openLoginHelper('facebook')">🌐 Open Visible Facebook Login</button>
+            <button class="btn" onclick="testAction('facebook', 'comment-now')">⚡ Test Dry-Run Comment</button>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5;">
+          Scans Facebook for active candidate discussions matching software engineer hiring, interview preparation, and LeetCode topics. Places authentic, supportive comments with 6–12 min warm-up pacing.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Recent Facebook Comments & Traceable Links</div>
+          <button class="btn" onclick="loadFbComments()">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Target</th>
+                <th>Candidate / Author</th>
+                <th>Comment Content</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+                <th>Traceable Link</th>
+              </tr>
+            </thead>
+            <tbody id="fbCommentsBody">
+              <tr><td colspan="6" style="text-align:center; color:var(--text3);">No Facebook comments logged yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Live Facebook Engine Logs</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label style="font-size:0.75rem; color:var(--text2); display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="fbAutoScroll" checked/> Auto-scroll
+            </label>
+            <button class="btn" onclick="loadFbLogs()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="log-box" id="fbLogs">Loading logs...</div>
+      </div>
+    </div>
+
+    <!-- ── Tab 3: Reddit ────────────────────────────────────────── -->
+    <div class="pane" id="paneReddit">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Reddit Discussion Commenting Controls</div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleEngine('reddit')">
+              <div class="engine-toggle stopped" id="redditPanelToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="redditPanelToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn btn-login" onclick="openLoginHelper('reddit')">🌐 Open Visible Reddit Login</button>
+            <button class="btn" onclick="testAction('reddit', 'comment-now')">⚡ Test Dry-Run Comment</button>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5;">
+          Scans Reddit career subreddits (<code>r/cscareerquestions, r/jobs, r/interviews, r/resumes, r/careerguidance</code>) and search feeds for active candidate discussions. Places authentic, insightful advice comments using the 50-message curated library with anti-spam pacing.
+        </p>
+      </div>
+
+      <!-- ── Reddit Human-in-the-Loop Review Queue ──────────────────── -->
+      <div class="panel" style="border:1px solid rgba(249, 115, 22, 0.35); background:rgba(249, 115, 22, 0.03);">
+        <div class="panel-head">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="panel-title" style="color:#f97316;">🛡️ Reddit Human-in-the-Loop Review Queue</div>
+            <span class="badge badge-success" id="redditPendingBadge" style="display:none; font-size:0.72rem;">0 Pending</span>
+          </div>
+          <button class="btn" onclick="loadRedditPendingDrafts()">↻ Refresh Drafts</button>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); margin-bottom:12px; line-height:1.4;">
+          Drafts generated by contextual matching wait here for your 1-click review. You can edit text before posting. Approving high-value, link-free advice guarantees positive karma and zero AutoModerator flags.
+        </p>
+        <div id="redditPendingContainer">
+          <div style="text-align:center; padding:18px; color:var(--text3); font-size:0.85rem;">
+            Loading Reddit review queue...
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Recent Reddit Comments & Traceable Links</div>
+          <button class="btn" onclick="loadRedditComments()">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subreddit</th>
+                <th>Candidate / Author</th>
+                <th>Comment Content</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+                <th>Traceable Link</th>
+              </tr>
+            </thead>
+            <tbody id="redditCommentsBody">
+              <tr><td colspan="6" style="text-align:center; color:var(--text3);">No Reddit comments logged yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Live Reddit Engine Logs</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label style="font-size:0.75rem; color:var(--text2); display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="redditAutoScroll" checked/> Auto-scroll
+            </label>
+            <button class="btn" onclick="loadRedditLogs()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="log-box" id="redditLogs">Loading logs...</div>
+      </div>
+    </div>
+
+    <!-- ── Tab 4: LinkedIn ───────────────────────────────────────── -->
+    <div class="pane" id="paneLinkedIn">
+      <!-- 1. Independent Candidate Harvester Panel (Zero Account Risk via Serper.dev) -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span>🔍 LinkedIn Candidate Harvester (Bright Data / SearchApi / Serper — Zero Account Risk)</span>
+            <span class="count-pill" id="liLeadsTotalBadge">Total: 0 Candidates</span>
+          </div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleLiHarvester()">
+              <div class="engine-toggle stopped" id="liHarvesterToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="liHarvesterToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn" onclick="harvestCandidatesNow()">🔍 Harvest Candidates Now</button>
+            <button class="btn" onclick="loadLinkedInLeads()">↻ Refresh</button>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5; margin-bottom:0.8rem;">
+          Discovers LinkedIn software engineering candidates out-of-band via <strong>Bright Data / SearchApi / Serper Google X-Ray</strong> without touching your LinkedIn account session.
+          <span id="liHarvesterStatusText" style="color:#38bdf8; margin-left:8px;">Idle</span>
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate Name</th>
+                <th>Headline / Role Focus</th>
+                <th>Location</th>
+                <th>Target Role</th>
+                <th>Status</th>
+                <th>Discovered</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="liLeadsBody">
+              <tr><td colspan="7" style="text-align:center; color:var(--text3);">No candidate leads discovered yet. Add SERPER_API_KEY in .env and click "🔍 Harvest Candidates Now".</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- LinkedIn Candidate Pagination Bar (20 per page) -->
+        <div class="pagination-bar" id="liPaginationBar" style="display:none;">
+          <div class="pagination-info" id="liPaginationInfo">Showing 1–20 of 0 candidates</div>
+          <div class="pagination-controls">
+            <button class="btn btn-sm" id="liPrevBtn" onclick="changeLiPage(-1)">◀ Prev</button>
+            <div class="pagination-pages" id="liPaginationPages"></div>
+            <button class="btn btn-sm" id="liNextBtn" onclick="changeLiPage(1)">Next ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Independent Safeguarded DM & Connection Outreach Panel -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">💼 LinkedIn Safeguarded DM & Connection Outreach</div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleEngine('linkedin')">
+              <div class="engine-toggle stopped" id="liPanelToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="liPanelToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn btn-login" onclick="openLoginHelper('linkedin')">🌐 Open Visible LinkedIn Login</button>
+            <button class="btn" onclick="testLinkedInOutreach()">⚡ Test Dry-Run Outreach</button>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5;">
+          Takes discovered candidates from the queue above and sends either a <strong>Direct DM</strong> (1st-degree) or a <strong>Connection Request + Personalized Note</strong> (2nd/3rd-degree). Enforces strict safeguards: <strong>15 invites/day</strong>, <strong>25 DMs/day</strong>, 3–7 min human delays, 20–45s reading dwells, and instant circuit breakers.
+        </p>
+      </div>
+
+      <!-- Outreach & Direct DMs History -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Delivered Direct DMs & Connection Requests</div>
+          <button class="btn" onclick="loadLinkedInOutreach()">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>Action Type</th>
+                <th>Tailored Message / Note</th>
+                <th>Mode</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+                <th>Profile</th>
+              </tr>
+            </thead>
+            <tbody id="liOutreachBody">
+              <tr><td colspan="7" style="text-align:center; color:var(--text3);">No outreach actions recorded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Live LinkedIn Engine Logs</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label style="font-size:0.75rem; color:var(--text2); display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="liAutoScroll" checked/> Auto-scroll
+            </label>
+            <button class="btn" onclick="loadLinkedInLogs()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="log-box" id="liLogs">Loading logs...</div>
+      </div>
+    </div>
+
+    <!-- ── Tab 5: Discord Candidate Harvester ────────────────────── -->
+    <div class="pane" id="paneDiscord">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Discord Student & Job Seeker Harvester Controls</div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleEngine('discord')">
+              <div class="engine-toggle stopped" id="discordPanelToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="discordPanelToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn btn-login" onclick="openLoginHelper('discord')">🌐 Open Visible Discord Login</button>
+            <button class="btn" onclick="triggerDiscordScrapeNow()">⚡ Scrape Target Channels Now</button>
+            <a href="/discord" target="_blank" class="btn" style="text-decoration:none;">💬 Open Directory</a>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5;">
+          Autonomously scans active target channels across our 25 verified tech student & candidate communities (e.g., <code>NeetCode/#mock-interviews</code>, <code>cscareers.dev/#resume-reviews</code>, <code>WeMakeDevs/#mock-interviews</code>, <code>100Devs/#the-hunt</code>). Extracts candidates asking for mock partners, resume feedback, and online assessment guidance into our independent SQLite database.
+        </p>
+      </div>
+
+      <!-- Safeguarded 2-Step Discord DM Outreach Panel -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">💬 Discord 2-Step DM Outreach (Safeguarded: Max 8/Day)</div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleDcOutreach()">
+              <div class="engine-toggle stopped" id="dcOutreachToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="dcOutreachToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn" onclick="testDcOutreachDryRun()">⚡ Test Dry-Run DM</button>
+            <button class="btn" onclick="loadDcOutreach()">↻ Refresh</button>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5; margin-bottom:0.8rem;">
+          <strong>Anti-Ban 2-Step Flow:</strong> Sends unique, zero-link icebreakers to up to <strong>8 shared-server users/day</strong> with 6–12 min delays. Only shares your invite link (Step 2) <em>after</em> the user replies, and immediately pauses on Captcha or 429 rate limits.
+          <span id="dcOutreachStatusText" style="color:#818cf8; margin-left:8px;">Idle (0/8 today)</span>
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sent At</th>
+                <th>Recipient</th>
+                <th>Server</th>
+                <th>Step</th>
+                <th>Message Sent</th>
+                <th>Mode</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="dcOutreachBody">
+              <tr><td colspan="7" style="text-align:center; color:var(--text3);">No Discord outreach DMs logged yet. Click "⚡ Test Dry-Run DM" to preview.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span>Scraped Active Job Seekers & High-Intent Leads</span>
+            <span class="count-pill" id="discordLeadsTotalBadge">Total: 0 Leads</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <select id="discordIntentFilter" onchange="loadDiscordLeads()" style="background:var(--bg2); color:var(--text); border:1px solid var(--border); padding:5px 10px; border-radius:8px; font-size:0.8rem;">
+              <option value="all">All Intent Types</option>
+              <option value="mock_interview">Mock Interview Requests</option>
+              <option value="resume_review">Resume Reviews</option>
+              <option value="oa_help">Online Assessment / OA Help</option>
+              <option value="job_hunting">Job Hunting</option>
+            </select>
+            <button class="btn" onclick="loadDiscordLeads()">↻ Refresh</button>
+            <button class="btn" onclick="exportDiscordLeadsCsv()">📥 Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Detected At</th>
+                <th>Candidate / User</th>
+                <th>Community & Channel</th>
+                <th>Intent Tag</th>
+                <th>Discussion Snippet</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="discordLeadsBody">
+              <tr><td colspan="6" style="text-align:center; color:var(--text3);">Loading scraped leads...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Discord Candidate Pagination Bar (20 per page) -->
+        <div class="pagination-bar" id="discordPaginationBar" style="display:none;">
+          <div class="pagination-info" id="discordPaginationInfo">Showing 1–20 of 0 leads</div>
+          <div class="pagination-controls">
+            <button class="btn btn-sm" id="discordPrevBtn" onclick="changeDiscordPage(-1)">◀ Prev</button>
+            <div class="pagination-pages" id="discordPaginationPages"></div>
+            <button class="btn btn-sm" id="discordNextBtn" onclick="changeDiscordPage(1)">Next ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Live Discord Harvester Engine Logs</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label style="font-size:0.75rem; color:var(--text2); display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="discordAutoScroll" checked/> Auto-scroll
+            </label>
+            <button class="btn" onclick="loadDiscordLogs()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="log-box" id="discordLogs">Loading logs...</div>
+      </div>
+    </div>
+
+    <!-- ── Tab 6: Telegram Candidate Harvester ───────────────────── -->
+    <div class="pane" id="paneTelegram">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Telegram Tech Student & Candidate Harvester Controls</div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleEngine('telegram')">
+              <div class="engine-toggle stopped" id="tgPanelToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="tgPanelToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn btn-login" onclick="openLoginHelper('telegram')">✈️ Open Telegram Auth Login</button>
+            <button class="btn" onclick="triggerTelegramScrapeNow()">⚡ Scrape Target Communities Now</button>
+            <a href="/telegram" target="_blank" class="btn" style="text-decoration:none;">✈️ Open Directory</a>
+            <a href="/supergroups" target="_blank" class="btn" style="text-decoration:none; background:rgba(34,158,217,0.2); border-color:rgba(34,158,217,0.4); color:#38bdf8;">🚀 Open Supergroups (100% Scrapable)</a>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5;">
+          High-speed MTProto member discovery across our 25 verified tech student & coding interview channels (1,850,000+ candidate reach). Automatically scans participant rosters from Supergroups (e.g., <code>@leetcode_daily</code>, <code>@FAANG_Preparation</code>, <code>@DevelopersHubIndia</code>) and active commenters/discussion groups from Broadcast Channels (e.g., <code>@takeUforward</code>, <code>@arshgoyal</code>, <code>@remotejobs_swe</code>) with automatic Admin and Bot exclusion.
+        </p>
+      </div>
+
+      <!-- Safeguarded 2-Step Telegram DM Outreach Panel -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">✈️ Telegram 2-Step DM Outreach (Safeguarded: Max 15/Day)</div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleTgOutreach()">
+              <div class="engine-toggle stopped" id="tgOutreachToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="tgOutreachToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn btn-login" onclick="openTgOutreachLogin()">🔐 Login Outreach Account</button>
+            <button class="btn" onclick="testTgOutreachDryRun()">⚡ Test Dry-Run DM</button>
+            <button class="btn" onclick="loadTgOutreach()">↻ Refresh</button>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5; margin-bottom:0.8rem;">
+          <strong>Anti-Ban 2-Step Flow:</strong> Sends unique, zero-link icebreakers to up to <strong>15 <code>@username</code> leads/day</strong> with 4–8 min delays. Only shares your invite link (Step 2) <em>after</em> the user replies (mutual chat), preventing <code>PeerFloodError</code> bans.
+          <span id="tgOutreachStatusText" style="color:#38bdf8; margin-left:8px;">Idle (0/15 today)</span>
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sent At</th>
+                <th>Recipient</th>
+                <th>Step</th>
+                <th>Message Sent</th>
+                <th>Mode</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tgOutreachBody">
+              <tr><td colspan="6" style="text-align:center; color:var(--text3);">No Telegram outreach DMs logged yet. Click "⚡ Test Dry-Run DM" to preview.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span>Scraped Active Candidates & Community Leads</span>
+            <span class="count-pill" id="tgLeadsTotalBadge">Total: 0 Leads</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <select id="tgIntentFilter" onchange="loadTelegramLeads()" style="background:var(--bg2); color:var(--text); border:1px solid var(--border); padding:5px 10px; border-radius:8px; font-size:0.8rem;">
+              <option value="all">All Intent Types</option>
+              <option value="community_member">Community Members</option>
+              <option value="discussion_group_member">Discussion Group Members</option>
+              <option value="active_commenter">Active Commenters</option>
+              <option value="leetcode">LeetCode / DSA Prep</option>
+              <option value="mock_interview">Mock Interview Requests</option>
+              <option value="resume_review">Resume Reviews</option>
+              <option value="oa_help">Online Assessment / OA Help</option>
+              <option value="job_hunting">Job Hunting & Referrals</option>
+            </select>
+            <button class="btn" onclick="loadTelegramLeads()">↻ Refresh</button>
+            <button class="btn" onclick="exportTelegramLeadsCsv()">📥 Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Detected At</th>
+                <th>Candidate / User</th>
+                <th>Source Community</th>
+                <th>Intent Tag</th>
+                <th>Discussion / Bio Snippet</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tgLeadsBody">
+              <tr><td colspan="6" style="text-align:center; color:var(--text3);">Loading scraped leads...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Telegram Candidate Pagination Bar (20 per page) -->
+        <div class="pagination-bar" id="tgPaginationBar" style="display:none;">
+          <div class="pagination-info" id="tgPaginationInfo">Showing 1–20 of 0 leads</div>
+          <div class="pagination-controls">
+            <button class="btn btn-sm" id="tgPrevBtn" onclick="changeTgPage(-1)">◀ Prev</button>
+            <div class="pagination-pages" id="tgPaginationPages"></div>
+            <button class="btn btn-sm" id="tgNextBtn" onclick="changeTgPage(1)">Next ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Live Telegram Harvester Engine Logs</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label style="font-size:0.75rem; color:var(--text2); display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="tgAutoScroll" checked/> Auto-scroll
+            </label>
+            <button class="btn" onclick="loadTelegramLogs()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="log-box" id="tgLogs">Loading logs...</div>
+      </div>
+    </div>
+
+    <!-- ── Tab: Instagram ────────────────────────────────────────── -->
+    <div class="pane" id="paneIG">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Instagram Reel & Post Commenting Controls</div>
+          <div class="actions-row">
+            <div class="engine-toggle-wrap" onclick="toggleEngine('instagram')">
+              <div class="engine-toggle stopped" id="igPanelToggle">
+                <div class="toggle-handle"></div>
+              </div>
+              <span class="toggle-label stopped" id="igPanelToggleLabel">STOPPED</span>
+            </div>
+            <button class="btn btn-login" onclick="openLoginHelper('instagram')">📸 Open Visible Instagram Login</button>
+            <button class="btn" onclick="testAction('instagram', 'comment-now')">⚡ Test Dry-Run Comment</button>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); line-height:1.5;">
+          Discovers organic tech Reels and carousels via out-of-band Serper Google dorks (zero on-platform scraping), analyzes captions with the Layoff & Grief Sensitivity Shield, and delivers authentic, link-free advice with 5–10 min human pacing and 45 min session cooldowns.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Recent Instagram Comments & Traceable Links</div>
+          <button class="btn" onclick="loadInstagramComments()">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Target / Keyword</th>
+                <th>Candidate / Creator</th>
+                <th>Comment Content</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+                <th>Traceable Link</th>
+              </tr>
+            </thead>
+            <tbody id="igCommentsBody">
+              <tr><td colspan="6" style="text-align:center; color:var(--text3);">No Instagram comments logged yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Live Instagram Engine Logs</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label style="font-size:0.75rem; color:var(--text2); display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <input type="checkbox" id="igAutoScroll" checked/> Auto-scroll
+            </label>
+            <button class="btn" onclick="loadInstagramLogs()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="log-box" id="igLogs">Loading logs...</div>
+      </div>
+    </div>
+
+    <!-- ── Tab 4: Curated Comments ──────────────────────────────── -->
+    <div class="pane" id="paneComments">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">50 Curated Career Advice Pool</div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); margin-bottom:1.25rem;">
+          These 50 authentic candidate responses rotate dynamically across Facebook, X, Reddit, and LinkedIn with anti-repetition Jaccard caching to ensure zero repetitive spam.
+        </p>
+        <div id="commentsGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let authToken = localStorage.getItem('copilot_auth_token') || '';
+    let engineStates = { x: 'stopped', facebook: 'stopped', reddit: 'stopped', linkedin: 'stopped', discord: 'stopped', telegram: 'stopped' };
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function copyLeadText(btn) {
+      const user = btn.getAttribute('data-user') || '';
+      const snippet = btn.getAttribute('data-snippet') || '';
+      navigator.clipboard.writeText(`Candidate: ${user}\nDetails: ${snippet}`).then(() => {
+        alert('Copied candidate details to clipboard!');
+      }).catch(() => {
+        alert(`Candidate: ${user}\nDetails: ${snippet}`);
+      });
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('authPassword');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    async function checkAuth() {
+      if (!authToken) {
+        showLock();
+        return;
+      }
+      try {
+        const res = await fetch('/api/auth/check', {
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        const data = await res.json();
+        if (data.authenticated) {
+          hideLock();
+          initDashboard();
+        } else {
+          showLock();
+        }
+      } catch (e) {
+        showLock();
+      }
+    }
+
+    async function submitLogin() {
+      const pwd = document.getElementById('authPassword').value.trim();
+      const err = document.getElementById('authError');
+      const btn = document.getElementById('btnAuthSubmit');
+      if (!pwd) {
+        err.innerText = 'Please enter password.';
+        return;
+      }
+      btn.innerText = 'Verifying...';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pwd })
+        });
+        const data = await res.json();
+        if (data.success && data.token) {
+          authToken = data.token;
+          localStorage.setItem('copilot_auth_token', authToken);
+          hideLock();
+          initDashboard();
+        } else {
+          err.innerText = data.error || 'Invalid admin password.';
+        }
+      } catch (e) {
+        err.innerText = 'Authentication error.';
+      } finally {
+        btn.innerText = '🔓 Unlock Dashboard';
+      }
+    }
+
+    function logoutAdmin() {
+      authToken = '';
+      localStorage.removeItem('copilot_auth_token');
+      fetch('/api/auth/logout', { method: 'POST' });
+      showLock();
+    }
+
+    function showLock() {
+      document.getElementById('authOverlay').classList.remove('hidden');
+      document.getElementById('btnLogout').style.display = 'none';
+    }
+
+    function hideLock() {
+      document.getElementById('authOverlay').classList.add('hidden');
+      document.getElementById('btnLogout').style.display = 'inline-block';
+    }
+
+    function setTab(paneId, tabEl) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+      document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
+      tabEl.classList.add('on');
+      document.getElementById(paneId).classList.add('on');
+    }
+
+    // Toggle a specific engine ON or OFF
+    async function toggleEngine(platform) {
+      const currentState = engineStates[platform] || 'stopped';
+      const action = currentState === 'running' ? 'stop' : 'start';
+      try {
+        await fetch(`/api/${platform}/${action}`, {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        fetchStatus();
+      } catch (e) {
+        alert('Toggle error: ' + e);
+      }
+    }
+
+    // Toggle Master All Engines
+    async function toggleMasterEngines() {
+      const anyRunning = Object.values(engineStates).some(s => s === 'running');
+      const action = anyRunning ? 'stop-all' : 'start-all';
+      try {
+        await fetch(`/api/${action}`, {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        fetchStatus();
+      } catch (e) {
+        alert('Master toggle error: ' + e);
+      }
+    }
+
+    function renderToggleState(toggleId, labelId, state) {
+      const toggleEl = document.getElementById(toggleId);
+      const labelEl = document.getElementById(labelId);
+      if (!toggleEl || !labelEl) return;
+
+      const isRunning = (state === 'running');
+      toggleEl.className = 'engine-toggle ' + (isRunning ? 'running' : 'stopped');
+      labelEl.className = 'toggle-label ' + (isRunning ? 'running' : 'stopped');
+      labelEl.innerText = isRunning ? 'RUNNING' : 'STOPPED';
+    }
+
+    async function openLoginHelper(platform) {
+      try {
+        const endpoint = (platform === 'telegram') ? '/api/telegram/open-login' : `/api/${platform}/browser/open-login`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        const data = await res.json();
+        alert(data.message || 'Visible login window opened!');
+      } catch (e) {
+        alert('Could not open login window: ' + e);
+      }
+    }
+
+    async function testAction(platform, endpoint) {
+      try {
+        const res = await fetch(`/api/${platform}/${endpoint}`, {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        const data = await res.json();
+        alert('Test completed:\n' + JSON.stringify(data, null, 2));
+      } catch (e) {
+        alert('Test action error: ' + e);
+      }
+    }
+
+    async function fetchStatus() {
+      try {
+        const res = await fetch('/api/status', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const data = await res.json();
+
+        // X State
+        const x = data.x || {};
+        engineStates.x = x.state || 'stopped';
+        renderToggleState('xToggle', 'xToggleLabel', engineStates.x);
+        renderToggleState('xPanelToggle', 'xPanelToggleLabel', engineStates.x);
+        document.getElementById('xCommentsToday').innerText = x.comments_today || 0;
+        document.getElementById('xDailyLimit').innerText = x.daily_limit || 4;
+        document.getElementById('xActivity').innerText = x.activity || 'Idle';
+
+        // Facebook State
+        const fb = data.facebook || {};
+        engineStates.facebook = fb.state || 'stopped';
+        renderToggleState('fbToggle', 'fbToggleLabel', engineStates.facebook);
+        renderToggleState('fbPanelToggle', 'fbPanelToggleLabel', engineStates.facebook);
+        document.getElementById('fbCommentsToday').innerText = fb.comments_today || 0;
+        document.getElementById('fbDailyLimit').innerText = fb.daily_comment_limit || 3;
+        document.getElementById('fbActivity').innerText = fb.activity || 'Idle';
+
+        // Reddit State
+        const red = data.reddit || {};
+        engineStates.reddit = red.state || 'stopped';
+        renderToggleState('redditToggle', 'redditToggleLabel', engineStates.reddit);
+        renderToggleState('redditPanelToggle', 'redditPanelToggleLabel', engineStates.reddit);
+        const redCommentsCount = (red.comments_today !== undefined) ? red.comments_today : (red.posts_today || 0);
+        const redDailyLimit = red.daily_comment_limit || red.daily_limit || 20;
+        const elRedCount = document.getElementById('redditCommentsToday') || document.getElementById('redditPostsToday');
+        if (elRedCount) elRedCount.innerText = redCommentsCount;
+        const elRedLimit = document.getElementById('redditDailyLimit');
+        if (elRedLimit) elRedLimit.innerText = redDailyLimit;
+        document.getElementById('redditActivity').innerText = red.activity || 'Idle';
+
+        // LinkedIn State
+        const li = data.linkedin || {};
+        engineStates.linkedin = li.state || 'stopped';
+        renderToggleState('liToggle', 'liToggleLabel', engineStates.linkedin);
+        renderToggleState('liPanelToggle', 'liPanelToggleLabel', engineStates.linkedin);
+        const liCount = (li.connects_today !== undefined && li.engine_mode === 'outreach') ? li.connects_today : (li.comments_today || 0);
+        const liLimit = (li.daily_connect_limit && li.engine_mode === 'outreach') ? li.daily_connect_limit : (li.daily_comment_limit || 15);
+        const elLiCount = document.getElementById('liCommentsToday');
+        if (elLiCount) elLiCount.innerText = liCount;
+        const elLiLimit = document.getElementById('liDailyLimit');
+        if (elLiLimit) elLiLimit.innerText = liLimit;
+        document.getElementById('liActivity').innerText = li.activity || 'Idle';
+
+        // LinkedIn Harvester State
+        const liHarv = data.linkedin_harvester || {};
+        window.liHarvesterState = liHarv.state || 'stopped';
+        renderToggleState('liHarvesterToggle', 'liHarvesterToggleLabel', window.liHarvesterState);
+        const totalLiLeads = (liHarv.total_leads !== undefined) ? liHarv.total_leads : (liAllLeads ? liAllLeads.length : 0);
+        window.liDatabaseTotalCount = totalLiLeads;
+        const elLiTotalCount = document.getElementById('liTotalLeadsCount');
+        if (elLiTotalCount) elLiTotalCount.innerText = totalLiLeads;
+        const elLiTotalBadge = document.getElementById('liLeadsTotalBadge');
+        if (elLiTotalBadge) elLiTotalBadge.innerText = `Total: ${totalLiLeads} Candidates`;
+        const elLiHarvStatus = document.getElementById('liHarvesterStatusText');
+        if (elLiHarvStatus) {
+          elLiHarvStatus.innerText = `${liHarv.activity || 'Idle'} (${totalLiLeads} leads in queue)`;
+        }
+
+        // Discord State
+        const dc = data.discord || {};
+        engineStates.discord = dc.state || 'stopped';
+        renderToggleState('discordToggle', 'discordToggleLabel', engineStates.discord);
+        renderToggleState('discordPanelToggle', 'discordPanelToggleLabel', engineStates.discord);
+        const dcStats = dc.stats || {};
+        const elDcLeads = document.getElementById('discordLeadsCount');
+        if (elDcLeads) elDcLeads.innerText = dcStats.total_leads || 0;
+        const elDcUsers = document.getElementById('discordUsersCount');
+        if (elDcUsers) elDcUsers.innerText = dcStats.total_users || 0;
+        const elDcActivity = document.getElementById('discordActivity');
+        if (elDcActivity) elDcActivity.innerText = (dc.state === 'running') ? `Scanning channels` : 'Idle';
+
+        // Discord 2-Step Outreach State
+        const dcOut = data.discord_outreach || {};
+        window.dcOutreachState = dcOut.state || 'stopped';
+        renderToggleState('dcOutreachToggle', 'dcOutreachToggleLabel', window.dcOutreachState);
+        const elDcOutStatus = document.getElementById('dcOutreachStatusText');
+        if (elDcOutStatus) {
+          elDcOutStatus.innerText = `${dcOut.activity || 'Idle'} (${dcOut.sent_today || 0}/${dcOut.daily_limit || 8} today · ${dcOut.dry_run ? 'DRY RUN' : 'LIVE'})`;
+        }
+
+        // Telegram State
+        const tg = data.telegram || {};
+        engineStates.telegram = tg.is_running ? 'running' : 'stopped';
+        renderToggleState('tgToggle', 'tgToggleLabel', engineStates.telegram);
+        renderToggleState('tgPanelToggle', 'tgPanelToggleLabel', engineStates.telegram);
+        const tgStats = tg.stats || {};
+        const elTgLeads = document.getElementById('tgLeadsCount');
+        if (elTgLeads) elTgLeads.innerText = tgStats.intent_leads || 0;
+        const elTgUsers = document.getElementById('tgUsersCount');
+        if (elTgUsers) elTgUsers.innerText = tgStats.total_users || 0;
+        const elTgActivity = document.getElementById('tgActivity');
+        if (elTgActivity) elTgActivity.innerText = tg.is_running ? (tg.current_target ? `Scraping: ${tg.current_target}` : 'Scraping...') : (tg.error_message ? 'Auth Required' : 'Idle');
+
+        // Telegram 2-Step Outreach State
+        const tgOut = data.telegram_outreach || {};
+        window.tgOutreachState = tgOut.state || 'stopped';
+        renderToggleState('tgOutreachToggle', 'tgOutreachToggleLabel', window.tgOutreachState);
+        const elTgOutStatus = document.getElementById('tgOutreachStatusText');
+        if (elTgOutStatus) {
+          elTgOutStatus.innerText = `${tgOut.activity || 'Idle'} (${tgOut.sent_today || 0}/${tgOut.daily_limit || 15} today · ${tgOut.dry_run ? 'DRY RUN' : 'LIVE'})`;
+        }
+
+        // Instagram State
+        const ig = data.instagram || {};
+        engineStates.instagram = ig.state || 'stopped';
+        renderToggleState('igToggle', 'igToggleLabel', engineStates.instagram);
+        renderToggleState('igPanelToggle', 'igPanelToggleLabel', engineStates.instagram);
+        const elIgCount = document.getElementById('igCommentsToday');
+        if (elIgCount) elIgCount.innerText = ig.comments_today || 0;
+        const elIgLimit = document.getElementById('igDailyLimit');
+        if (elIgLimit) elIgLimit.innerText = ig.daily_comment_limit || 12;
+        const elIgActivity = document.getElementById('igActivity');
+        if (elIgActivity) elIgActivity.innerText = ig.activity || 'Idle';
+
+        // Master Toggle State
+        const anyRunning = Object.values(engineStates).some(s => s === 'running');
+        const masterToggle = document.getElementById('masterToggle');
+        const masterLabel = document.getElementById('masterToggleLabel');
+        masterToggle.className = 'engine-toggle ' + (anyRunning ? 'running' : 'stopped');
+        masterLabel.className = 'toggle-label ' + (anyRunning ? 'running' : 'stopped');
+        masterLabel.innerText = anyRunning ? 'ALL ENGINES ON' : 'ALL ENGINES OFF';
+
+      } catch (e) {}
+    }
+
+    // ── 𝕏 Human-in-the-Loop Review Queue ─────────────────────────
+    async function loadXPendingDrafts() {
+      try {
+        const res = await fetch('/api/x/pending-drafts', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const drafts = await res.json();
+        const container = document.getElementById('xPendingContainer');
+        const badge = document.getElementById('xPendingBadge');
+
+        if (!drafts || drafts.length === 0) {
+          if (badge) badge.style.display = 'none';
+          if (container) {
+            container.innerHTML = `
+              <div style="text-align:center; padding:16px; color:var(--text3); font-size:0.85rem; border:1px dashed rgba(255,255,255,0.08); border-radius:8px;">
+                ☕ <strong>No drafts waiting for review.</strong> The engine is scanning 𝕏 for fresh candidate discussions.
+              </div>
+            `;
+          }
+          return;
+        }
+
+        if (badge) {
+          badge.style.display = 'inline-block';
+          badge.innerText = `${drafts.length} PENDING REVIEW`;
+        }
+
+        if (container) {
+          container.innerHTML = drafts.map(d => {
+            const directUrl = d.post_url || `https://x.com/i/web/status/${d.tweet_id}`;
+            return `
+              <div class="draft-card" id="draft_card_${d.id}">
+                <div class="draft-header">
+                  <div>
+                    <strong style="color:#1d9bf0;">@${d.author || 'candidate'}</strong>
+                    <span style="color:var(--text3); font-size:0.75rem; margin-left:8px;">Keyword: <code>${d.keyword || 'interview'}</code></span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:0.75rem; color:#f59e0b; font-weight:600;">⏱️ Expires in ${d.time_left_str || '8h'}</span>
+                    <a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link" style="padding:2px 8px; font-size:0.7rem;">View Tweet ↗</a>
+                  </div>
+                </div>
+
+                ${d.post_content ? `<div class="draft-tweet-quote">"${d.post_content.substring(0, 240)}${d.post_content.length > 240 ? '...' : ''}"</div>` : ''}
+
+                <div>
+                  <label style="font-size:0.72rem; color:var(--text3); text-transform:uppercase; font-weight:700; margin-bottom:4px; display:block;">
+                    Drafted Reply (Feel free to edit before approving):
+                  </label>
+                  <textarea id="draft_reply_${d.id}" class="draft-textarea">${d.reply_text || ''}</textarea>
+                </div>
+
+                <div class="draft-actions">
+                  <button class="btn-dismiss" onclick="dismissXDraft(${d.id})" id="btn_dismiss_${d.id}">✕ Dismiss</button>
+                  <button class="btn-approve" onclick="approveXDraft(${d.id})" id="btn_approve_${d.id}">🚀 Approve & Post to 𝕏</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (e) {}
+    }
+
+    async function approveXDraft(commentId) {
+      const btnApprove = document.getElementById(`btn_approve_${commentId}`);
+      const btnDismiss = document.getElementById(`btn_dismiss_${commentId}`);
+      const textarea = document.getElementById(`draft_reply_${commentId}`);
+      const replyText = textarea ? textarea.value.trim() : '';
+
+      if (btnApprove) {
+        btnApprove.disabled = true;
+        btnApprove.innerText = 'Posting with Human Pacing...';
+        btnApprove.style.opacity = '0.7';
+      }
+      if (btnDismiss) btnDismiss.disabled = true;
+
+      try {
+        const res = await fetch('/api/x/approve-draft', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + authToken
+          },
+          body: JSON.stringify({ comment_id: commentId, reply_text: replyText })
+        });
+        const result = await res.json();
+        if (result.success) {
+          const card = document.getElementById(`draft_card_${commentId}`);
+          if (card) {
+            card.style.background = 'rgba(16, 185, 129, 0.1)';
+            card.innerHTML = `<div style="color:#10b981; font-weight:600; padding:12px; text-align:center;">🚀 Approved! Background worker is navigating, typing, and posting to 𝕏 with human cadence...</div>`;
+            setTimeout(() => {
+              loadXPendingDrafts();
+              loadXComments();
+              fetchStatus();
+            }, 3000);
+          }
+        } else {
+          alert('Notice: ' + (result.message || result.error || 'Failed to post reply.'));
+          if (btnApprove) {
+            btnApprove.disabled = false;
+            btnApprove.innerText = '🚀 Approve & Post to 𝕏';
+            btnApprove.style.opacity = '1';
+          }
+          if (btnDismiss) btnDismiss.disabled = false;
+        }
+      } catch (err) {
+        alert('Error approving draft: ' + err.message);
+        if (btnApprove) {
+          btnApprove.disabled = false;
+          btnApprove.innerText = '🚀 Approve & Post to 𝕏';
+          btnApprove.style.opacity = '1';
+        }
+        if (btnDismiss) btnDismiss.disabled = false;
+      }
+    }
+
+    async function dismissXDraft(commentId) {
+      if (!confirm('Are you sure you want to dismiss this draft?')) return;
+      try {
+        await fetch('/api/x/dismiss-draft', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + authToken
+          },
+          body: JSON.stringify({ comment_id: commentId })
+        });
+        const card = document.getElementById(`draft_card_${commentId}`);
+        if (card) card.remove();
+        loadXPendingDrafts();
+      } catch (e) {}
+    }
+
+    // ── Table Renderers with Traceable Link after Timestamp ─────────
+    async function loadXComments() {
+      try {
+        const res = await fetch('/api/x/comments', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        const tbody = document.getElementById('xCommentsBody');
+        if (!items || items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text3);">No replies logged yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(i => {
+          const directUrl = i.post_url || (i.tweet_id ? `https://x.com/i/web/status/${i.tweet_id}` : null);
+          return `
+            <tr>
+              <td><strong>@${i.author || 'candidate'}</strong></td>
+              <td style="max-width:380px;">${i.reply_text || ''}</td>
+              <td><span class="badge badge-${i.status === 'success' ? 'success' : 'dry'}">${i.status}</span></td>
+              <td style="color:var(--text2); font-size:0.78rem;">${i.created_at || ''}</td>
+              <td style="white-space:nowrap;">
+                ${directUrl ? `<a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link">🔗 View on 𝕏 ↗</a>` : '<span class="trace-link-empty">Simulation / No URL</span>'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {}
+    }
+
+    async function loadFbComments() {
+      try {
+        const res = await fetch('/api/facebook/comments', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        const tbody = document.getElementById('fbCommentsBody');
+        if (!items || items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text3);">No Facebook comments logged yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(i => {
+          const isRealPost = i.post_url && i.post_url.startsWith('http') && !i.post_url.includes('/search/');
+          const directUrl = isRealPost ? i.post_url : (i.target_group && i.target_group.startsWith('http') && !i.target_group.includes('/search/') ? i.target_group : null);
+          return `
+            <tr>
+              <td><code>${i.target_group || 'feed'}</code></td>
+              <td><strong>${i.post_author || 'Candidate'}</strong></td>
+              <td style="max-width:380px;">${i.comment_text || ''}</td>
+              <td><span class="badge badge-${i.status === 'success' ? 'success' : 'dry'}">${i.status}</span></td>
+              <td style="color:var(--text2); font-size:0.78rem;">${i.commented_at || ''}</td>
+              <td style="white-space:nowrap;">
+                ${directUrl ? `<a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link">🔗 View on Facebook ↗</a>` : '<span class="trace-link-empty">Feed Search / Unlinked</span>'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {}
+    }
+
+    // ── Reddit Human-in-the-Loop Review Queue ───────────────────
+    async function loadRedditPendingDrafts() {
+      try {
+        const res = await fetch('/api/reddit/pending-drafts', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const drafts = await res.json();
+        const container = document.getElementById('redditPendingContainer');
+        const badge = document.getElementById('redditPendingBadge');
+
+        if (!drafts || drafts.length === 0) {
+          if (badge) badge.style.display = 'none';
+          if (container) {
+            container.innerHTML = `
+              <div style="text-align:center; padding:16px; color:var(--text3); font-size:0.85rem; border:1px dashed rgba(255,255,255,0.08); border-radius:8px;">
+                ☕ <strong>No drafts waiting for review.</strong> The engine is scanning Reddit career subreddits for fresh candidate discussions.
+              </div>
+            `;
+          }
+          return;
+        }
+
+        if (badge) {
+          badge.style.display = 'inline-block';
+          badge.innerText = `${drafts.length} PENDING REVIEW`;
+        }
+
+        if (container) {
+          container.innerHTML = drafts.map(d => {
+            const directUrl = d.post_url || `https://www.reddit.com/r/${d.subreddit || 'cscareerquestions'}`;
+            return `
+              <div class="draft-card" id="reddit_draft_card_${d.id}">
+                <div class="draft-header">
+                  <div>
+                    <strong style="color:#f97316;">r/${d.subreddit || 'cscareerquestions'}</strong>
+                    <span style="color:var(--text); font-weight:600; margin-left:8px;">u/${d.post_author || 'candidate'}</span>
+                    <span style="color:var(--text3); font-size:0.75rem; margin-left:8px;">Keyword: <code>${d.matched_keyword || 'interview'}</code></span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:0.75rem; color:#f59e0b; font-weight:600;">⏱️ Expires in ${d.time_left_str || '8h'}</span>
+                    <a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link" style="padding:2px 8px; font-size:0.7rem;">View Post ↗</a>
+                  </div>
+                </div>
+
+                ${d.post_text ? `<div class="draft-tweet-quote">"${d.post_text.substring(0, 260)}${d.post_text.length > 260 ? '...' : ''}"</div>` : ''}
+
+                <div>
+                  <label style="font-size:0.72rem; color:var(--text3); text-transform:uppercase; font-weight:700; margin-bottom:4px; display:block;">
+                    Drafted Advice (Link-Free, High-Karma Value — edit if desired):
+                  </label>
+                  <textarea id="reddit_draft_comment_${d.id}" class="draft-textarea">${d.comment_text || ''}</textarea>
+                </div>
+
+                <div class="draft-actions">
+                  <button class="btn-dismiss" onclick="dismissRedditDraft(${d.id})" id="btn_reddit_dismiss_${d.id}">✕ Dismiss</button>
+                  <button class="btn-approve" onclick="approveRedditDraft(${d.id})" id="btn_reddit_approve_${d.id}" style="background:linear-gradient(135deg, #f97316, #ea580c);">🚀 Approve & Post to Reddit</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (e) {}
+    }
+
+    async function approveRedditDraft(commentId) {
+      const btnApprove = document.getElementById(`btn_reddit_approve_${commentId}`);
+      const btnDismiss = document.getElementById(`btn_reddit_dismiss_${commentId}`);
+      const textarea = document.getElementById(`reddit_draft_comment_${commentId}`);
+      const commentText = textarea ? textarea.value.trim() : '';
+
+      if (btnApprove) {
+        btnApprove.disabled = true;
+        btnApprove.innerText = 'Posting with Human Pacing...';
+        btnApprove.style.opacity = '0.7';
+      }
+      if (btnDismiss) btnDismiss.disabled = true;
+
+      try {
+        const res = await fetch('/api/reddit/approve-draft', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + authToken
+          },
+          body: JSON.stringify({ comment_id: commentId, comment_text: commentText })
+        });
+        const data = await res.json();
+        if (data.success) {
+          const card = document.getElementById(`reddit_draft_card_${commentId}`);
+          if (card) {
+            card.style.transition = 'all 0.3s ease';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(-10px)';
+            setTimeout(() => {
+              card.remove();
+              loadRedditPendingDrafts();
+              loadRedditComments();
+            }, 300);
+          }
+        } else {
+          alert('Error approving draft: ' + (data.error || data.message || 'Unknown error'));
+          if (btnApprove) {
+            btnApprove.disabled = false;
+            btnApprove.innerText = '🚀 Approve & Post to Reddit';
+            btnApprove.style.opacity = '1';
+          }
+          if (btnDismiss) btnDismiss.disabled = false;
+        }
+      } catch (err) {
+        alert('Error approving draft: ' + err.message);
+        if (btnApprove) {
+          btnApprove.disabled = false;
+          btnApprove.innerText = '🚀 Approve & Post to Reddit';
+          btnApprove.style.opacity = '1';
+        }
+        if (btnDismiss) btnDismiss.disabled = false;
+      }
+    }
+
+    async function dismissRedditDraft(commentId) {
+      if (!confirm('Are you sure you want to dismiss this Reddit draft?')) return;
+      try {
+        await fetch('/api/reddit/dismiss-draft', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + authToken
+          },
+          body: JSON.stringify({ comment_id: commentId })
+        });
+        const card = document.getElementById(`reddit_draft_card_${commentId}`);
+        if (card) card.remove();
+        loadRedditPendingDrafts();
+      } catch (e) {}
+    }
+
+    async function loadRedditComments() {
+      try {
+        const res = await fetch('/api/reddit/comments', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        const tbody = document.getElementById('redditCommentsBody');
+        if (!tbody) return;
+        if (!items || items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text3);">No Reddit comments logged yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(i => {
+          const directUrl = i.post_url && i.post_url.startsWith('http') ? i.post_url : `https://www.reddit.com/r/${i.subreddit || 'cscareerquestions'}`;
+          return `
+            <tr>
+              <td><code>r/${i.subreddit || 'cscareerquestions'}</code></td>
+              <td><strong>u/${i.post_author || 'Candidate'}</strong></td>
+              <td style="max-width:380px;">${i.comment_text || ''}</td>
+              <td><span class="badge badge-${i.status === 'success' ? 'success' : 'dry'}">${i.status}</span></td>
+              <td style="color:var(--text2); font-size:0.78rem;">${i.commented_at || ''}</td>
+              <td style="white-space:nowrap;">
+                ${directUrl ? `<a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link">🔗 View on Reddit ↗</a>` : '<span class="trace-link-empty">Dry-Run / Unlinked</span>'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {}
+    }
+
+    async function loadRedditPosts() {
+      try {
+        const res = await fetch('/api/reddit/posts', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        const tbody = document.getElementById('redditPostsBody');
+        if (!tbody) return;
+        if (!items || items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text3);">No posts logged yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(i => {
+          const directUrl = i.post_url && i.post_url.startsWith('http') ? i.post_url : `https://www.reddit.com/r/${i.subreddit}`;
+          return `
+            <tr>
+              <td><strong>r/${i.subreddit}</strong></td>
+              <td>${i.title}</td>
+              <td><span class="badge badge-${i.status === 'success' ? 'success' : 'dry'}">${i.status}</span></td>
+              <td style="color:var(--text2); font-size:0.78rem;">${i.posted_at || ''}</td>
+              <td style="white-space:nowrap;">
+                ${directUrl ? `<a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link">🔗 View on Reddit ↗</a>` : '<span class="trace-link-empty">Dry-Run</span>'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {}
+    }
+
+    // ── Pagination Helper & LinkedIn Candidates Pagination (20 per page) ─
+    let liAllLeads = [];
+    let liCurrentPage = 1;
+    const LI_PAGE_SIZE = 20;
+
+    function renderPageButtons(containerId, currentPage, totalPages, clickHandlerName) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      if (totalPages <= 1) {
+        container.innerHTML = '';
+        return;
+      }
+      let pages = [];
+      if (totalPages <= 7) {
+        for (let i = 1; i <= totalPages; i++) pages.push(i);
+      } else {
+        pages.push(1);
+        let start = Math.max(2, currentPage - 1);
+        let end = Math.min(totalPages - 1, currentPage + 1);
+        if (currentPage <= 3) {
+          start = 2;
+          end = 4;
+        } else if (currentPage >= totalPages - 2) {
+          start = totalPages - 3;
+          end = totalPages - 1;
+        }
+        if (start > 2) pages.push('...');
+        for (let i = start; i <= end; i++) pages.push(i);
+        if (end < totalPages - 1) pages.push('...');
+        pages.push(totalPages);
+      }
+
+      container.innerHTML = pages.map(p => {
+        if (p === '...') {
+          return '<span style="color:var(--text3); padding:0 3px;">…</span>';
+        }
+        const isActive = (p === currentPage);
+        return `<button class="page-btn ${isActive ? 'active' : ''}" onclick="${clickHandlerName}(${p})">${p}</button>`;
+      }).join('');
+    }
+
+    function renderLinkedInLeadsPage() {
+      const tbody = document.getElementById('liLeadsBody');
+      const total = Math.max(window.liDatabaseTotalCount || 0, liAllLeads.length);
+
+      // Update total count badges across dashboard
+      const badge = document.getElementById('liLeadsTotalBadge');
+      if (badge) badge.innerText = `Total: ${total} Candidates`;
+      const elLiTotalCount = document.getElementById('liTotalLeadsCount');
+      if (elLiTotalCount) elLiTotalCount.innerText = total;
+
+      if (!tbody) return;
+      const paginationBar = document.getElementById('liPaginationBar');
+      if (total === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text3);">No candidate leads discovered yet. Click "🔍 Harvest Candidates Now".</td></tr>';
+        if (paginationBar) paginationBar.style.display = 'none';
+        return;
+      }
+
+      if (paginationBar) paginationBar.style.display = 'flex';
+      const totalPages = Math.ceil(total / LI_PAGE_SIZE) || 1;
+      if (liCurrentPage > totalPages) liCurrentPage = totalPages;
+      if (liCurrentPage < 1) liCurrentPage = 1;
+
+      const startIdx = (liCurrentPage - 1) * LI_PAGE_SIZE;
+      const endIdx = Math.min(startIdx + LI_PAGE_SIZE, total);
+      const pageItems = liAllLeads.slice(startIdx, endIdx);
+
+      tbody.innerHTML = pageItems.map(i => {
+        const directUrl = i.profile_url || '#';
+        const statusClass = (i.outreach_status || '').includes('sent') ? 'success' : ((i.outreach_status || '').includes('dry') ? 'dry' : 'live');
+        return `
+          <tr>
+            <td><strong>${escapeHtml(i.name || 'Candidate')}</strong></td>
+            <td style="max-width:320px;">${escapeHtml(i.headline || 'Software Engineer')}</td>
+            <td>${escapeHtml(i.location || 'India')}</td>
+            <td><code>${escapeHtml(i.keyword || 'tech')}</code></td>
+            <td><span class="badge badge-${statusClass}">${escapeHtml(i.outreach_status || 'discovered')}</span></td>
+            <td style="color:var(--text2); font-size:0.78rem;">${escapeHtml(i.discovered_at || '')}</td>
+            <td style="white-space:nowrap;">
+              <a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link">🔗 View Profile ↗</a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Update pagination info text
+      const infoEl = document.getElementById('liPaginationInfo');
+      if (infoEl) {
+        infoEl.innerHTML = `Showing <strong>${startIdx + 1}–${endIdx}</strong> of <strong>${total}</strong> candidates (Page ${liCurrentPage} of ${totalPages})`;
+      }
+
+      // Prev / Next button states
+      const prevBtn = document.getElementById('liPrevBtn');
+      const nextBtn = document.getElementById('liNextBtn');
+      if (prevBtn) prevBtn.disabled = (liCurrentPage <= 1);
+      if (nextBtn) nextBtn.disabled = (liCurrentPage >= totalPages);
+
+      renderPageButtons('liPaginationPages', liCurrentPage, totalPages, 'setLiPage');
+    }
+
+    function setLiPage(p) {
+      liCurrentPage = p;
+      renderLinkedInLeadsPage();
+    }
+
+    function changeLiPage(delta) {
+      const totalPages = Math.ceil(liAllLeads.length / LI_PAGE_SIZE) || 1;
+      const target = liCurrentPage + delta;
+      if (target >= 1 && target <= totalPages) {
+        setLiPage(target);
+      }
+    }
+
+    async function loadLinkedInLeads() {
+      try {
+        const res = await fetch('/api/linkedin/leads?limit=10000', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        liAllLeads = Array.isArray(items) ? items : [];
+        if (liAllLeads.length > (window.liDatabaseTotalCount || 0)) {
+          window.liDatabaseTotalCount = liAllLeads.length;
+        }
+        renderLinkedInLeadsPage();
+      } catch (e) {
+        console.error('LinkedIn leads load error:', e);
+      }
+    }
+
+    async function loadLinkedInOutreach() {
+      try {
+        const res = await fetch('/api/linkedin/outreach-actions', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        const tbody = document.getElementById('liOutreachBody');
+        if (!tbody) return;
+        if (!items || items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text3);">No outreach actions recorded yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(i => {
+          const directUrl = i.profile_url || '#';
+          const badgeClass = i.status === 'success' ? 'success' : (i.mode === 'dry_run' ? 'dry' : 'failed');
+          return `
+            <tr>
+              <td><strong>${i.candidate_name || 'Candidate'}</strong></td>
+              <td><code>${i.action_type}</code></td>
+              <td style="max-width:360px; font-size:0.82rem;">${i.message_text || ''}</td>
+              <td><span class="badge badge-${i.mode === 'live' ? 'live' : 'dry'}">${i.mode.toUpperCase()}</span></td>
+              <td><span class="badge badge-${badgeClass}">${i.status}</span></td>
+              <td style="color:var(--text2); font-size:0.78rem;">${i.created_at || ''}</td>
+              <td style="white-space:nowrap;">
+                <a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link">🔗 Profile ↗</a>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {}
+    }
+
+    async function toggleLiHarvester() {
+      const isRunning = window.liHarvesterState === 'running';
+      const endpoint = isRunning ? '/api/linkedin/harvester/stop' : '/api/linkedin/harvester/start';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken } });
+        const data = await res.json();
+        showToast(data.message || (isRunning ? 'LinkedIn Harvester stopped' : 'LinkedIn Harvester started'));
+        fetchStatus();
+      } catch (e) {
+        showToast('Error toggling LinkedIn harvester', true);
+      }
+    }
+
+    async function harvestCandidatesNow() {
+      try {
+        showToast('🔍 Harvesting candidates out-of-band...');
+        const res = await fetch('/api/linkedin/harvest-now', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(`🎯 Harvested ${data.new_leads_harvested} fresh candidate leads!`);
+          loadLinkedInLeads();
+        } else {
+          showToast('Harvest notice: ' + (data.error || 'Complete'), false);
+          loadLinkedInLeads();
+        }
+      } catch (e) {
+        showToast('Error during candidate harvest', true);
+      }
+    }
+
+    async function testLinkedInOutreach() {
+      try {
+        showToast('⚡ Running single candidate outreach evaluation in DRY RUN mode...');
+        const res = await fetch('/api/linkedin/outreach-now', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('✅ Outreach evaluation complete (DRY RUN)! Check Outreach table.');
+          loadLinkedInOutreach();
+          loadLinkedInLeads();
+        } else {
+          showToast('Outreach notice: ' + (data.message || data.error || 'Failed'), true);
+        }
+      } catch (e) {
+        showToast('Error testing outreach', true);
+      }
+    }
+
+    async function loadLinkedInComments() {
+      try {
+        const res = await fetch('/api/linkedin/comments', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        const tbody = document.getElementById('liCommentsBody');
+        if (!tbody) return;
+        if (!items || items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text3);">No LinkedIn comments logged yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(i => {
+          const directUrl = i.post_url && i.post_url.startsWith('http') ? i.post_url : 'https://www.linkedin.com/feed/';
+          return `
+            <tr>
+              <td><strong>${i.post_author || 'LinkedIn Professional'}</strong></td>
+              <td style="max-width:380px;">${i.comment_text || ''}</td>
+              <td><code>${i.matched_keyword || 'interview prep'}</code></td>
+              <td><span class="badge badge-${i.status === 'success' ? 'success' : 'dry'}">${i.status}</span></td>
+              <td style="color:var(--text2); font-size:0.78rem;">${i.commented_at || ''}</td>
+              <td style="white-space:nowrap;">
+                ${directUrl ? `<a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link">🔗 View on LinkedIn ↗</a>` : '<span class="trace-link-empty">Dry-Run / Unlinked</span>'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {}
+    }
+
+    async function loadXLogs() {
+      try {
+        const res = await fetch('/api/x/logs', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        renderLogs('xLogs', await res.json());
+      } catch (e) {}
+    }
+    async function loadFbLogs() {
+      try {
+        const res = await fetch('/api/facebook/logs', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        renderLogs('fbLogs', await res.json());
+      } catch (e) {}
+    }
+    async function loadRedditLogs() {
+      try {
+        const res = await fetch('/api/reddit/logs', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        renderLogs('redditLogs', await res.json());
+      } catch (e) {}
+    }
+    async function loadLinkedInLogs() {
+      try {
+        const res = await fetch('/api/linkedin/logs', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        renderLogs('liLogs', await res.json());
+      } catch (e) {}
+    }
+
+    function renderLogs(boxId, logs) {
+      const box = document.getElementById(boxId);
+      if (!logs || logs.length === 0) {
+        box.innerHTML = 'No logs yet.';
+        return;
+      }
+
+      // Sort chronologically (oldest at top, newest at bottom) so new logs append to the bottom
+      const chronLogs = [...logs].sort((a, b) => {
+        if (a.id && b.id) return a.id - b.id;
+        const timeA = new Date(a.timestamp || a.created_at || 0).getTime();
+        const timeB = new Date(b.timestamp || b.created_at || 0).getTime();
+        return timeA - timeB;
+      });
+
+      box.innerHTML = chronLogs.map(l => `
+        <div class="log-entry">
+          <span style="color:var(--text3);">[${l.timestamp}]</span>
+          <span class="log-${l.level}">[${l.level}]</span>
+          <span>${l.message}</span>
+        </div>
+      `).join('');
+
+      // Auto-scroll to the bottom where the latest logs roll in
+      const checkboxId = boxId === 'xLogs' ? 'xAutoScroll' : (boxId === 'fbLogs' ? 'fbAutoScroll' : (boxId === 'redditLogs' ? 'redditAutoScroll' : (boxId === 'liLogs' ? 'liAutoScroll' : (boxId === 'discordLogs' ? 'discordAutoScroll' : (boxId === 'igLogs' ? 'igAutoScroll' : 'tgAutoScroll')))));
+      const autoScrollCb = document.getElementById(checkboxId);
+      if (!autoScrollCb || autoScrollCb.checked) {
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    async function triggerDiscordScrapeNow() {
+      try {
+        const res = await fetch('/api/discord/scrape-now', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        const data = await res.json();
+        alert(`Discord Scrape Completed!\nChannels Checked: ${data.channels_scanned || 0}\nMessages Scraped: ${data.messages_scraped || 0}\nNew Leads Saved: ${data.leads_found || 0}`);
+        loadDiscordLeads();
+        loadDiscordLogs();
+        fetchStatus();
+      } catch (e) {
+        alert('Scrape error: ' + e);
+      }
+    }
+
+    let discordAllLeads = [];
+    let discordCurrentPage = 1;
+    const DISCORD_PAGE_SIZE = 20;
+
+    function renderDiscordLeadsPage() {
+      const tbody = document.getElementById('discordLeadsBody');
+      const total = discordAllLeads.length;
+
+      const badge = document.getElementById('discordLeadsTotalBadge');
+      if (badge) badge.innerText = `Total: ${total} Leads`;
+
+      if (!tbody) return;
+      const paginationBar = document.getElementById('discordPaginationBar');
+      if (total === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text3);">No candidate leads found. Click "⚡ Scrape Target Channels Now" to harvest active discussions.</td></tr>';
+        if (paginationBar) paginationBar.style.display = 'none';
+        return;
+      }
+
+      if (paginationBar) paginationBar.style.display = 'flex';
+      const totalPages = Math.ceil(total / DISCORD_PAGE_SIZE) || 1;
+      if (discordCurrentPage > totalPages) discordCurrentPage = totalPages;
+      if (discordCurrentPage < 1) discordCurrentPage = 1;
+
+      const startIdx = (discordCurrentPage - 1) * DISCORD_PAGE_SIZE;
+      const endIdx = Math.min(startIdx + DISCORD_PAGE_SIZE, total);
+      const pageItems = discordAllLeads.slice(startIdx, endIdx);
+
+      tbody.innerHTML = pageItems.map(l => {
+        let badgeClass = 'pill-other';
+        if (l.intent_tag === 'mock_interview') badgeClass = 'pill-mock';
+        else if (l.intent_tag === 'resume_review') badgeClass = 'pill-resume';
+        else if (l.intent_tag === 'oa_help') badgeClass = 'pill-oa';
+
+        const snippet = l.content || '';
+        return `
+          <tr>
+            <td style="font-family:monospace; color:var(--text2); font-size:0.75rem;">${(l.scraped_at || '').substring(0, 16)}</td>
+            <td><strong>${escapeHtml(l.display_name || l.username)}</strong><br/><span style="font-size:0.75rem; color:var(--text3);">@${escapeHtml(l.username)}</span></td>
+            <td><span style="color:#9ba4f9; font-weight:600;">${escapeHtml(l.server_name)}</span><br/><span style="font-size:0.75rem; color:var(--text3);">#${escapeHtml(l.channel_name)}</span></td>
+            <td><span class="intent-pill ${badgeClass}">${escapeHtml(l.intent_tag || 'general')}</span></td>
+            <td style="max-width:380px; font-size:0.82rem; color:var(--text2); word-break:break-word;">${escapeHtml(snippet)}</td>
+            <td><button class="btn" style="padding:4px 8px; font-size:0.75rem;" onclick="copyLeadText(this)" data-user="${escapeHtml(l.username)}" data-snippet="${escapeHtml(snippet)}">📋 Copy</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      const infoEl = document.getElementById('discordPaginationInfo');
+      if (infoEl) {
+        infoEl.innerHTML = `Showing <strong>${startIdx + 1}–${endIdx}</strong> of <strong>${total}</strong> leads (Page ${discordCurrentPage} of ${totalPages})`;
+      }
+
+      const prevBtn = document.getElementById('discordPrevBtn');
+      const nextBtn = document.getElementById('discordNextBtn');
+      if (prevBtn) prevBtn.disabled = (discordCurrentPage <= 1);
+      if (nextBtn) nextBtn.disabled = (discordCurrentPage >= totalPages);
+
+      renderPageButtons('discordPaginationPages', discordCurrentPage, totalPages, 'setDiscordPage');
+    }
+
+    function setDiscordPage(p) {
+      discordCurrentPage = p;
+      renderDiscordLeadsPage();
+    }
+
+    function changeDiscordPage(delta) {
+      const totalPages = Math.ceil(discordAllLeads.length / DISCORD_PAGE_SIZE) || 1;
+      const target = discordCurrentPage + delta;
+      if (target >= 1 && target <= totalPages) {
+        setDiscordPage(target);
+      }
+    }
+
+    async function loadDiscordLeads() {
+      try {
+        const tag = document.getElementById('discordIntentFilter')?.value || 'all';
+        const res = await fetch(`/api/discord/leads?tag=${tag}&limit=1000`, { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        discordAllLeads = Array.isArray(items) ? items : [];
+        renderDiscordLeadsPage();
+      } catch (e) {
+        console.error('Discord leads render error:', e);
+      }
+    }
+
+    async function loadDiscordLogs() {
+      try {
+        const res = await fetch('/api/discord/logs', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        renderLogs('discordLogs', await res.json());
+      } catch (e) {}
+    }
+
+    function copyLeadMessage(user, msg) {
+      navigator.clipboard.writeText(`Candidate: @${user}\nMessage: ${msg}`).then(() => {
+        alert('Copied candidate details to clipboard!');
+      });
+    }
+
+    async function exportDiscordLeadsCsv() {
+      try {
+        const res = await fetch('/api/discord/leads?limit=500', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        if (!items || items.length === 0) {
+          alert('No leads to export.');
+          return;
+        }
+        let csv = 'Timestamp,Username,DisplayName,Server,Channel,Intent,Content\\n';
+        items.forEach(l => {
+          const row = [
+            `"${(l.scraped_at || '').replace(/"/g, '""')}"`,
+            `"${(l.username || '').replace(/"/g, '""')}"`,
+            `"${(l.display_name || '').replace(/"/g, '""')}"`,
+            `"${(l.server_name || '').replace(/"/g, '""')}"`,
+            `"${(l.channel_name || '').replace(/"/g, '""')}"`,
+            `"${(l.intent_tag || '').replace(/"/g, '""')}"`,
+            `"${(l.content || '').replace(/"/g, '""')}"`
+          ];
+          csv += row.join(',') + '\\n';
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `discord_leads_${new Date().toISOString().substring(0,10)}.csv`;
+        a.click();
+      } catch (e) {
+        alert('Export error: ' + e);
+      }
+    }
+
+    // ── Telegram Harvester Methods ─────────────────────────────────
+    async function triggerTelegramScrapeNow() {
+      try {
+        const res = await fetch('/api/telegram/start', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + authToken }
+        });
+        const data = await res.json();
+        alert(data.message || 'Telegram scraping started!');
+        fetchStatus();
+      } catch (e) {
+        alert('Error: ' + e);
+      }
+    }
+
+    let tgAllLeads = [];
+    let tgCurrentPage = 1;
+    const TG_PAGE_SIZE = 20;
+
+    function renderTelegramLeadsPage() {
+      const tbody = document.getElementById('tgLeadsBody');
+      const total = tgAllLeads.length;
+
+      const badge = document.getElementById('tgLeadsTotalBadge');
+      if (badge) badge.innerText = `Total: ${total} Leads`;
+
+      if (!tbody) return;
+      const paginationBar = document.getElementById('tgPaginationBar');
+      if (total === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text3);">No candidate leads found. Click "⚡ Scrape Target Communities Now" to harvest active members.</td></tr>';
+        if (paginationBar) paginationBar.style.display = 'none';
+        return;
+      }
+
+      if (paginationBar) paginationBar.style.display = 'flex';
+      const totalPages = Math.ceil(total / TG_PAGE_SIZE) || 1;
+      if (tgCurrentPage > totalPages) tgCurrentPage = totalPages;
+      if (tgCurrentPage < 1) tgCurrentPage = 1;
+
+      const startIdx = (tgCurrentPage - 1) * TG_PAGE_SIZE;
+      const endIdx = Math.min(startIdx + TG_PAGE_SIZE, total);
+      const pageItems = tgAllLeads.slice(startIdx, endIdx);
+
+      tbody.innerHTML = pageItems.map(l => {
+        let badgeClass = 'pill-other';
+        const tags = l.intent_tags || '';
+        if (tags.includes('mock')) badgeClass = 'pill-mock';
+        else if (tags.includes('resume')) badgeClass = 'pill-resume';
+        else if (tags.includes('oa')) badgeClass = 'pill-oa';
+
+        const snippet = l.last_message || l.phone || '';
+        const name = `${l.first_name || ''} ${l.last_name || ''}`.trim() || l.username || l.user_id;
+        return `
+          <tr>
+            <td style="font-family:monospace; color:var(--text2); font-size:0.75rem;">${(l.scraped_at || '').substring(0, 16)}</td>
+            <td><strong>${escapeHtml(name)}</strong><br/><span style="font-size:0.75rem; color:#38bdf8;">${escapeHtml(l.username || l.user_id)}</span></td>
+            <td><span style="color:#38bdf8; font-weight:600;">${escapeHtml(l.source_channel || 'Telegram')}</span></td>
+            <td><span class="intent-pill ${badgeClass}">${escapeHtml(l.intent_tags || 'member')}</span></td>
+            <td style="max-width:380px; font-size:0.82rem; color:var(--text2); word-break:break-word;">${escapeHtml(snippet)}</td>
+            <td><button class="btn" style="padding:4px 8px; font-size:0.75rem;" onclick="copyLeadText(this)" data-user="${escapeHtml(l.username || l.user_id)}" data-snippet="${escapeHtml(snippet)}">📋 Copy</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      const infoEl = document.getElementById('tgPaginationInfo');
+      if (infoEl) {
+        infoEl.innerHTML = `Showing <strong>${startIdx + 1}–${endIdx}</strong> of <strong>${total}</strong> leads (Page ${tgCurrentPage} of ${totalPages})`;
+      }
+
+      const prevBtn = document.getElementById('tgPrevBtn');
+      const nextBtn = document.getElementById('tgNextBtn');
+      if (prevBtn) prevBtn.disabled = (tgCurrentPage <= 1);
+      if (nextBtn) nextBtn.disabled = (tgCurrentPage >= totalPages);
+
+      renderPageButtons('tgPaginationPages', tgCurrentPage, totalPages, 'setTgPage');
+    }
+
+    function setTgPage(p) {
+      tgCurrentPage = p;
+      renderTelegramLeadsPage();
+    }
+
+    function changeTgPage(delta) {
+      const totalPages = Math.ceil(tgAllLeads.length / TG_PAGE_SIZE) || 1;
+      const target = tgCurrentPage + delta;
+      if (target >= 1 && target <= totalPages) {
+        setTgPage(target);
+      }
+    }
+
+    async function loadTelegramLeads() {
+      try {
+        const tag = document.getElementById('tgIntentFilter')?.value || 'all';
+        const res = await fetch(`/api/telegram/leads?tag=${tag}&limit=1000`, { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        tgAllLeads = Array.isArray(items) ? items : [];
+        renderTelegramLeadsPage();
+      } catch (e) {
+        console.error('Telegram leads render error:', e);
+      }
+    }
+
+    async function loadTelegramLogs() {
+      try {
+        const res = await fetch('/api/telegram/logs', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        renderLogs('tgLogs', await res.json());
+      } catch (e) {}
+    }
+
+    async function loadInstagramComments() {
+      try {
+        const res = await fetch('/api/instagram/comments', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        const tbody = document.getElementById('igCommentsBody');
+        if (!tbody) return;
+        if (!items || items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text3);">No Instagram comments logged yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(i => {
+          const directUrl = (i.post_url && i.post_url.startsWith('http')) ? i.post_url : null;
+          return `
+            <tr>
+              <td><code>${i.target_keyword || 'codinginterview'}</code></td>
+              <td><strong>@${i.post_author || 'creator'}</strong></td>
+              <td style="max-width:380px;">${i.comment_text || ''}</td>
+              <td><span class="badge badge-${i.status === 'success' ? 'success' : 'dry'}">${i.status}</span></td>
+              <td style="color:var(--text2); font-size:0.78rem;">${i.commented_at || ''}</td>
+              <td style="white-space:nowrap;">
+                ${directUrl ? `<a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="trace-link">🔗 View on Instagram ↗</a>` : '<span class="trace-link-empty">Unlinked</span>'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {
+        console.error('Instagram comments load error:', e);
+      }
+    }
+
+    async function loadInstagramLogs() {
+      try {
+        const res = await fetch('/api/instagram/logs', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        renderLogs('igLogs', await res.json());
+      } catch (e) {}
+    }
+
+    async function exportTelegramLeadsCsv() {
+      try {
+        window.open('/api/telegram/export', '_blank');
+      } catch (e) {
+        alert('Export error: ' + e);
+      }
+    }
+
+    async function loadCuratedComments() {
+      try {
+        const res = await fetch('/api/curated-comments');
+        const list = await res.json();
+        document.getElementById('commentsGrid').innerHTML = list.map((c, i) => `
+          <div style="background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:10px; padding:0.9rem; font-size:0.8rem; line-height:1.45;">
+            <div style="color:var(--purple-l); font-size:0.72rem; font-weight:800; margin-bottom:0.4rem;">#${i+1}</div>
+            ${c}
+          </div>
+        `).join('');
+      } catch (e) {}
+    }
+
+    async function loadTgOutreach() {
+      try {
+        const res = await fetch('/api/telegram/outreach/list', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        const tbody = document.getElementById('tgOutreachBody');
+        if (!tbody) return;
+        if (!items || items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text3);">No Telegram outreach DMs logged yet. Click "⚡ Test Dry-Run DM" to preview.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(i => {
+          const badgeClass = (i.status === 'sent_step1' || i.status === 'sent_step2') ? 'success' : (i.mode === 'dry_run' ? 'dry' : 'failed');
+          const msgPreview = i.step === 2 && i.message_2 ? i.message_2 : (i.message_1 || '');
+          return `
+            <tr>
+              <td style="color:var(--text2); font-size:0.78rem;">${i.sent_at || ''}</td>
+              <td><strong>@${i.username || i.user_id}</strong><br><span style="font-size:0.75rem; color:var(--text3);">${i.first_name || ''}</span></td>
+              <td><span class="badge badge-live">Step ${i.step || 1}</span></td>
+              <td style="max-width:380px; font-size:0.82rem;">${msgPreview}</td>
+              <td><span class="badge badge-${i.mode === 'live' ? 'live' : 'dry'}">${(i.mode || 'dry_run').toUpperCase()}</span></td>
+              <td><span class="badge badge-${badgeClass}">${i.status}</span></td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {}
+    }
+
+    async function toggleTgOutreach() {
+      const isRunning = window.tgOutreachState === 'running';
+      const endpoint = isRunning ? '/api/telegram/outreach/stop' : '/api/telegram/outreach/start';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken } });
+        const data = await res.json();
+        showToast(data.message || (isRunning ? 'Telegram Outreach stopped' : 'Telegram Outreach started'));
+        fetchStatus();
+      } catch (e) {
+        showToast('Error toggling Telegram outreach', true);
+      }
+    }
+
+    async function openTgOutreachLogin() {
+      try {
+        const res = await fetch('/api/telegram/outreach/open-login', { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken } });
+        const data = await res.json();
+        showToast(data.message || 'Opened Outreach Login window');
+      } catch (e) {
+        showToast('Error opening outreach login', true);
+      }
+    }
+
+    async function testTgOutreachDryRun() {
+      try {
+        showToast('⚡ Synthesizing Step 1 & Step 2 DM preview (DRY RUN)...');
+        const res = await fetch('/api/telegram/outreach/test-now', { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken } });
+        const data = await res.json();
+        if (data.success) {
+          showToast(`✅ Dry-Run DM preview generated for @${data.username}!`);
+          loadTgOutreach();
+        } else {
+          showToast(data.message || 'No eligible users found', true);
+        }
+      } catch (e) {
+        showToast('Error running dry-run DM test', true);
+      }
+    }
+
+    async function loadDcOutreach() {
+      try {
+        const res = await fetch('/api/discord/outreach/list', { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const items = await res.json();
+        const tbody = document.getElementById('dcOutreachBody');
+        if (!tbody) return;
+        if (!items || items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text3);">No Discord outreach DMs logged yet. Click "⚡ Test Dry-Run DM" to preview.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = items.map(i => {
+          const badgeClass = (i.status === 'sent_step1' || i.status === 'sent_step2') ? 'success' : (i.mode === 'dry_run' ? 'dry' : 'failed');
+          const msgPreview = i.step === 2 && i.message_2 ? i.message_2 : (i.message_1 || '');
+          return `
+            <tr>
+              <td style="color:var(--text2); font-size:0.78rem;">${i.sent_at || ''}</td>
+              <td><strong>@${i.username || i.user_id}</strong><br><span style="font-size:0.75rem; color:var(--text3);">${i.display_name || ''}</span></td>
+              <td>${i.server_name || ''}</td>
+              <td><span class="badge badge-live">Step ${i.step || 1}</span></td>
+              <td style="max-width:360px; font-size:0.82rem;">${msgPreview}</td>
+              <td><span class="badge badge-${i.mode === 'live' ? 'live' : 'dry'}">${(i.mode || 'dry_run').toUpperCase()}</span></td>
+              <td><span class="badge badge-${badgeClass}">${i.status}</span></td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {}
+    }
+
+    async function toggleDcOutreach() {
+      const isRunning = window.dcOutreachState === 'running';
+      const endpoint = isRunning ? '/api/discord/outreach/stop' : '/api/discord/outreach/start';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken } });
+        const data = await res.json();
+        showToast(data.message || (isRunning ? 'Discord Outreach stopped' : 'Discord Outreach started'));
+        fetchStatus();
+      } catch (e) {
+        showToast('Error toggling Discord outreach', true);
+      }
+    }
+
+    async function testDcOutreachDryRun() {
+      try {
+        showToast('⚡ Synthesizing Discord Step 1 & Step 2 DM preview (DRY RUN)...');
+        const res = await fetch('/api/discord/outreach/test-now', { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken } });
+        const data = await res.json();
+        if (data.success) {
+          showToast(`✅ Dry-Run Discord DM preview generated for @${data.username}!`);
+          loadDcOutreach();
+        } else {
+          showToast(data.message || 'No eligible users found', true);
+        }
+      } catch (e) {
+        showToast('Error running Discord dry-run DM test', true);
+      }
+    }
+
+    function initDashboard() {
+      fetchStatus();
+      loadXPendingDrafts();
+      loadRedditPendingDrafts();
+      loadXComments();
+      loadFbComments();
+      loadRedditComments();
+      loadRedditPosts();
+      loadLinkedInComments();
+      loadLinkedInLeads();
+      loadLinkedInOutreach();
+      loadDiscordLeads();
+      loadDcOutreach();
+      loadTelegramLeads();
+      loadTgOutreach();
+      loadXLogs();
+      loadFbLogs();
+      loadRedditLogs();
+      loadLinkedInLogs();
+      loadDiscordLogs();
+      loadTelegramLogs();
+      loadInstagramComments();
+      loadInstagramLogs();
+      loadCuratedComments();
+      setInterval(fetchStatus, 4000);
+      setInterval(loadXPendingDrafts, 8000);
+      setInterval(loadRedditPendingDrafts, 8000);
+      setInterval(loadXComments, 10000);
+      setInterval(loadFbComments, 10000);
+      setInterval(loadRedditComments, 10000);
+      setInterval(loadRedditPosts, 10000);
+      setInterval(loadLinkedInComments, 10000);
+      setInterval(loadLinkedInLeads, 10000);
+      setInterval(loadLinkedInOutreach, 10000);
+      setInterval(loadDiscordLeads, 12000);
+      setInterval(loadDcOutreach, 12000);
+      setInterval(loadTelegramLeads, 12000);
+      setInterval(loadTgOutreach, 12000);
+      setInterval(loadInstagramComments, 10000);
+      setInterval(loadXLogs, 10000);
+      setInterval(loadFbLogs, 10000);
+      setInterval(loadRedditLogs, 10000);
+      setInterval(loadLinkedInLogs, 10000);
+      setInterval(loadDiscordLogs, 12000);
+      setInterval(loadTelegramLogs, 12000);
+      setInterval(loadInstagramLogs, 12000);
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>

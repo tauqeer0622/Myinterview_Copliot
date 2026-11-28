@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tech Student & Job Seeker Discord Hub — MyInterview Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg2: #0d1117;
+      --card: rgba(255, 255, 255, 0.035);
+      --card-h: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-h: rgba(255, 255, 255, 0.18);
+      --purple: #7c3aed;
+      --purple-l: #a78bfa;
+      --purple-g: rgba(124, 58, 237, 0.25);
+      --blue: #2563eb;
+      --blue-l: #60a5fa;
+      --blue-g: rgba(37, 99, 235, 0.22);
+      --green: #10b981;
+      --green-l: #34d399;
+      --amber: #f59e0b;
+      --discord: #5865F2;
+      --discord-h: #4752c4;
+      --text: #f1f5f9;
+      --text2: #94a3b8;
+      --text3: #475569;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -50%;
+      background: radial-gradient(ellipse at 15% 15%, rgba(88, 101, 242, 0.09) 0%, transparent 55%),
+                  radial-gradient(ellipse at 85% 85%, rgba(124, 58, 237, 0.08) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-h); border-radius: 4px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(7, 9, 15, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--discord), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(88, 101, 242, 0.35);
+    }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-title span {
+      background: linear-gradient(90deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-nav:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-h);
+      transform: translateY(-1px);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+
+    /* ── Hero Banner ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: fadeIn 0.4s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(88, 101, 242, 0.15);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      color: #a5b4fc;
+      padding: 0.3rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #a5b4fc 0%, #c084fc 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--text2);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto 1.75rem;
+    }
+
+    /* ── Stats Strip ── */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-pill::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--discord), var(--purple));
+    }
+    .stat-pill-val {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .stat-pill-lbl {
+      font-size: 0.75rem;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    /* ── Controls & Filter Bar ── */
+    .filter-section {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+    .search-box input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem 0.85rem 2.8rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--discord);
+      box-shadow: 0 0 15px rgba(88, 101, 242, 0.25);
+    }
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text3);
+      font-size: 1.1rem;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .pill:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-color: var(--border-h);
+    }
+    .pill.active {
+      background: var(--discord);
+      border-color: var(--discord);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(88, 101, 242, 0.4);
+    }
+
+    /* ── Cards Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-h);
+      background: var(--card-h);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--discord), var(--purple));
+      opacity: 0.8;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.9rem;
+      gap: 12px;
+    }
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .server-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.3), rgba(124, 58, 237, 0.3));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .server-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .server-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    
+    .verified-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .invite-url-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text3);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .member-badge {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--green-l);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .member-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-l);
+      box-shadow: 0 0 6px var(--green-l);
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text2);
+      margin-bottom: 1.1rem;
+      line-height: 1.45;
+      min-height: 40px;
+    }
+
+    .channels-header {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text3);
+      margin-bottom: 0.5rem;
+    }
+    .channels-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.3rem;
+    }
+    .chan-tag {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: auto;
+    }
+    .btn-join {
+      flex: 1;
+      background: var(--discord);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-join:hover {
+      background: var(--discord-h);
+      box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
+      transform: translateY(-1px);
+    }
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: var(--border-h);
+    }
+
+    /* ── Pro Tips & Student Hubs Drawer ── */
+    .info-banner {
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.1), rgba(124, 58, 237, 0.1));
+      border: 1px solid rgba(88, 101, 242, 0.3);
+      border-radius: 18px;
+      padding: 1.5rem 2rem;
+      margin-top: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .info-banner-left {
+      max-width: 850px;
+    }
+    .info-banner h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      color: #fff;
+    }
+    .info-banner p {
+      font-size: 0.88rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    /* ── Toast Notification ── */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #1e293b;
+      border: 1px solid var(--border-h);
+      color: #fff;
+      padding: 0.85rem 1.4rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+    }
+    #toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* ── Empty State ── */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text3);
+      display: none;
+    }
+    .empty-state h3 {
+      font-size: 1.2rem;
+      color: var(--text2);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .info-banner { flex-direction: column; text-align: center; }
+      header { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header>
+    <a href="http://localhost:8080" class="brand">
+      <div class="brand-icon">💬</div>
+      <div>
+        <div class="brand-title">Tech Student & Job Seeker <span>Discord Directory</span></div>
+        <div class="brand-sub">Curated for Copilot &bull; MyInterview Copilot</div>
+      </div>
+    </a>
+    <div class="header-links">
+      <a href="http://localhost:8080" class="btn-nav">⚡ Return to Dashboard</a>
+      <a href="https://myinterviewcopilot.com" target="_blank" class="btn-nav">🌐 Product Website</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">🎯 25 Verified 100% Active Communities &bull; 2.7M+ Tech Network</div>
+      <h1>The Ultimate Discord Map for <span>Students & Job Seekers</span></h1>
+      <p>
+        Explore verified Discord communities where software engineers, CS undergrads, and job seekers discuss LeetCode problems, schedule mock interviews, critique resumes, and post hiring leads.
+      </p>
+    </section>
+
+    <!-- Aggregate Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-pill">
+        <div class="stat-pill-val" id="totalServers">25</div>
+        <div class="stat-pill-lbl">Verified Tech Hubs</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-val">2.7M+</div>
+        <div class="stat-pill-lbl">Active Candidates & Coders</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-val">120+</div>
+        <div class="stat-pill-lbl">Target Interview Rooms</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-val">100%</div>
+        <div class="stat-pill-lbl">100% HTTP 200 Verified Invites</div>
+      </div>
+    </div>
+
+    <!-- Filter & Search Section -->
+    <div class="filter-section">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by community name, channels (#mock-interviews, #resume), or topics..." oninput="filterCards()"/>
+      </div>
+      <div class="category-pills">
+        <div class="pill active" onclick="setCategory('all', this)">All Communities (25)</div>
+        <div class="pill" onclick="setCategory('interview', this)">🧠 Interview Prep & DSA (4)</div>
+        <div class="pill" onclick="setCategory('student', this)">🎓 CS Students & Internships (7)</div>
+        <div class="pill" onclick="setCategory('bootcamp', this)">🚀 Bootcamps & Self-Taught (4)</div>
+        <div class="pill" onclick="setCategory('cyber', this)">🛡️ Cybersecurity & Cloud (3)</div>
+        <div class="pill" onclick="setCategory('general', this)">💻 Major Dev Hubs & Job Wings (7)</div>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="grid" id="serversGrid"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">
+      <h3>No Discord communities match your filter.</h3>
+      <p>Try clearing your search query or selecting a different category pill above.</p>
+    </div>
+
+    <!-- Discord Student Hubs Pro Tip Banner -->
+    <div class="info-banner">
+      <div class="info-banner-left">
+        <h3>💡 Pro Tip: Access Hidden University Hubs Directly in Discord</h3>
+        <p>
+          Discord has a native <strong>Student Hubs</strong> directory. In your Discord app sidebar, click the <em>Compass / Discover</em> icon, select <strong>Student Hubs</strong>, and enter your verified university email (e.g. <code>@uwaterloo.ca</code>, <code>@berkeley.edu</code>, <code>@purdue.edu</code>). Discord will immediately unlock private, verified student CS clubs and mock interview groups for that campus.
+        </p>
+      </div>
+      <div>
+        <a href="https://support.discord.com/hc/en-us/articles/4406015889047-Student-Hubs-FAQ" target="_blank" class="btn-join">Learn More ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Copy Toast Alert -->
+  <div id="toast">✅ Invite link copied to clipboard!</div>
+
+  <script>
+        const SERVERS = [
+      // ── 1. Interview Prep & DSA ──
+      {
+        id: "neetcode",
+        code: "ddjKRXPqtk",
+        name: "NeetCode Community",
+        category: "interview",
+        catLabel: "Interview Prep & DSA",
+        members: "46,000+",
+        emoji: "🧠",
+        desc: "The premier algorithmic interview prep community centered around Blind 75 and NeetCode 150 roadmaps. Thousands solve daily LeetCode problems together.",
+        channels: ["#leetcode-questions", "#system-design", "#mock-interviews", "#interview-experiences"],
+        invite: "https://discord.gg/ddjKRXPqtk"
+      },
+      {
+        id: "algorithms",
+        code: "algorithms",
+        name: "Competitive Programming Community",
+        category: "interview",
+        catLabel: "Interview Prep & DSA",
+        members: "23,000+",
+        emoji: "⚡",
+        desc: "Global hub for algorithmic contest preparation, Codeforces, LeetCode Hard breakdowns, dynamic programming, and Big-O computational optimization.",
+        channels: ["#problem-discussion", "#algorithms", "#math-logic", "#contests-oa"],
+        invite: "https://discord.gg/algorithms"
+      },
+      {
+        id: "cscareerhub",
+        code: "cscareerhub",
+        name: "CS Career Hub",
+        category: "interview",
+        catLabel: "Interview Prep & DSA",
+        members: "38,000+",
+        emoji: "🎯",
+        desc: "Dedicated to helping software engineers ace technical interviews with peer mock rounds, resume critiques, and live offer negotiation advice.",
+        channels: ["#mock-interviews", "#interview-prep", "#resume-review", "#negotiation"],
+        invite: "https://discord.gg/cscareerhub"
+      },
+      {
+        id: "cpp",
+        code: "cpp",
+        name: "C++ Systems & DSA",
+        category: "interview",
+        catLabel: "Interview Prep & DSA",
+        members: "19,000+",
+        emoji: "⚙️",
+        desc: "Active systems programming and DSA community focusing on low-latency code, memory management, and high-performance technical interviews.",
+        channels: ["#algorithms", "#interview-questions", "#general-cpp", "#code-review"],
+        invite: "https://discord.gg/cpp"
+      },
+
+      // ── 2. CS Students & Internships ──
+      {
+        id: "cscareers",
+        code: "cscareers",
+        name: "cscareers.dev",
+        category: "student",
+        catLabel: "CS Students & Internships",
+        members: "165,000+",
+        emoji: "🎓",
+        desc: "The largest tech student career hub on Discord. Features live summer internship scraping alerts, resume roasts, and salary transparency threads.",
+        channels: ["#resume-reviews", "#internships", "#new-grad", "#interview-prep", "#anonymous-comp"],
+        invite: "https://discord.gg/cscareers"
+      },
+      {
+        id: "cs50",
+        code: "cs50",
+        name: "CS50 Official (Harvard)",
+        category: "student",
+        catLabel: "CS Students & Internships",
+        members: "221,000+",
+        emoji: "🏛️",
+        desc: "Harvard's official CS50 server connecting global students learning fundamental data structures, memory management, and coding problem-solving.",
+        channels: ["#cs50x", "#algorithms", "#career-advice", "#project-showcase"],
+        invite: "https://discord.gg/cs50"
+      },
+      {
+        id: "csmajors",
+        code: "csmajors",
+        name: "r/csMajors Discord",
+        category: "student",
+        catLabel: "CS Students & Internships",
+        members: "32,000+",
+        emoji: "🎒",
+        desc: "Companion server to Reddit's r/csMajors. High activity around CodeSignal OAs, career fairs, interview loops, and recruiter ghosting.",
+        channels: ["#online-assessments", "#recruiting", "#resume-critique", "#coursework"],
+        invite: "https://discord.gg/csmajors"
+      },
+      {
+        id: "mlh",
+        code: "mlh",
+        name: "Major League Hacking (MLH)",
+        category: "student",
+        catLabel: "CS Students & Internships",
+        members: "105,000+",
+        emoji: "🏆",
+        desc: "The official home of collegiate hackers with direct sponsor recruitment from Google, Microsoft, and global hackathon recruiters.",
+        channels: ["#hackathons", "#sponsor-recruitment", "#fellowship-chat", "#workshops"],
+        invite: "https://discord.gg/mlh"
+      },
+      {
+        id: "headstarter",
+        code: "DtjBemEpCH",
+        name: "Headstarter AI",
+        category: "student",
+        catLabel: "CS Students & Internships",
+        members: "14,000+",
+        emoji: "🚀",
+        desc: "Fast-growing community of university software engineering fellows building AI applications, completing hackathons, and running mock interviews.",
+        channels: ["#fellows-general", "#project-feedback", "#mock-interviews", "#hackathons"],
+        invite: "https://discord.gg/DtjBemEpCH"
+      },
+      {
+        id: "wemakedevs",
+        code: "wemakedevs",
+        name: "WeMakeDevs Community",
+        category: "student",
+        catLabel: "CS Students & Internships",
+        members: "75,000+",
+        emoji: "🌍",
+        desc: "Kunal Kushwaha's premier global student network offering free DSA bootcamps, resume reviews, open-source mentorship, and interview prep.",
+        channels: ["#dsa-help", "#mock-interviews", "#resume-review", "#open-source", "#job-board"],
+        invite: "https://discord.gg/wemakedevs"
+      },
+      {
+        id: "waterloo-cs",
+        code: "pHfYBCg",
+        name: "Waterloo CS Club (CSC)",
+        category: "student",
+        catLabel: "CS Students & Internships",
+        members: "5,000+",
+        emoji: "🍁",
+        desc: "Official Computer Science Club at the University of Waterloo. Renowned co-op students sharing Silicon Valley interview loops and co-op leads.",
+        channels: ["#coop-discussion", "#interview-prep", "#cali-or-bust", "#course-advice"],
+        invite: "https://discord.gg/pHfYBCg"
+      },
+
+      // ── 3. Bootcamps & Self-Taught ──
+      {
+        id: "100devs",
+        code: "100devs",
+        name: "100Devs ('Learn w/ Leon')",
+        category: "bootcamp",
+        catLabel: "Bootcamps & Career Changers",
+        members: "72,000+",
+        emoji: "💪",
+        desc: "High-empathy community for adult career changers and junior developers. Deep emphasis on networking, cold coffee chats, and landing SWE roles.",
+        channels: ["#career-strategy", "#the-hunt", "#celebration", "#portfolio-review", "#coffee-chats"],
+        invite: "https://discord.gg/100devs"
+      },
+      {
+        id: "theodinproject",
+        code: "fbFCkYabZB",
+        name: "The Odin Project",
+        category: "bootcamp",
+        catLabel: "Bootcamps & Career Changers",
+        members: "96,000+",
+        emoji: "⚔️",
+        desc: "Open-source full-stack curriculum community preparing learners with real-world projects, code reviews, and junior job search tactics.",
+        channels: ["#getting-a-job", "#portfolio-review", "#frontend-help", "#fullstack-help"],
+        invite: "https://discord.gg/fbFCkYabZB"
+      },
+      {
+        id: "frontendmentor",
+        code: "frontend-mentor-824970620529279006",
+        name: "Frontend Mentor",
+        category: "bootcamp",
+        catLabel: "Bootcamps & Career Changers",
+        members: "38,000+",
+        emoji: "🎨",
+        desc: "Real-world portfolio building from professional Figma designs, peer design-to-code feedback, accessibility tips, and frontend career advice.",
+        channels: ["#feedback-requests", "#design-code-reviews", "#career-chat", "#a11y-help"],
+        invite: "https://discord.gg/frontend-mentor-824970620529279006"
+      },
+      {
+        id: "freecodecamp",
+        code: "KVUmVXA",
+        name: "freeCodeCamp Official",
+        category: "bootcamp",
+        catLabel: "Bootcamps & Career Changers",
+        members: "43,000+",
+        emoji: "🔥",
+        desc: "The official global freeCodeCamp Discord server. Connect with thousands of self-taught developers preparing for software engineering careers.",
+        channels: ["#career-advice", "#project-feedback", "#javascript", "#python", "#job-search"],
+        invite: "https://discord.gg/KVUmVXA"
+      },
+
+      // ── 4. Cybersecurity & Cloud Careers ──
+      {
+        id: "tcm",
+        code: "tcm",
+        name: "The Cyber Mentor (TCM)",
+        category: "cyber",
+        catLabel: "Cybersecurity & Cloud Careers",
+        members: "71,000+",
+        emoji: "🛡️",
+        desc: "Heath Adams' premier cybersecurity and pentesting community. Features active job leads, career transition guidance, and cert prep.",
+        channels: ["#career-guidance", "#job-postings", "#student-questions", "#cert-prep"],
+        invite: "https://discord.gg/tcm"
+      },
+      {
+        id: "tryhackme",
+        code: "tryhackme",
+        name: "TryHackMe Community",
+        category: "cyber",
+        catLabel: "Cybersecurity & Cloud Careers",
+        members: "374,000+",
+        emoji: "🔐",
+        desc: "Massive hands-on cybersecurity and SOC analyst training hub. Thousands of students and professionals sharing cert and interview guidance.",
+        channels: ["#careers", "#industry-talk", "#security-training", "#certification-prep"],
+        invite: "https://discord.gg/tryhackme"
+      },
+      {
+        id: "hackthebox",
+        code: "hackthebox",
+        name: "HackTheBox Community",
+        category: "cyber",
+        catLabel: "Cybersecurity & Cloud Careers",
+        members: "387,000+",
+        emoji: "🟩",
+        desc: "The epicenter of offensive and defensive security professionals, university CTF teams, and candidates preparing for technical security interviews.",
+        channels: ["#career-discussion", "#ctf-prep", "#infosec-news", "#academy-help"],
+        invite: "https://discord.gg/hackthebox"
+      },
+
+      // ── 5. Major Dev Hubs & Job Wings ──
+      {
+        id: "tph",
+        code: "programming",
+        name: "The Programmer's Hangout",
+        category: "general",
+        catLabel: "Major Dev Hubs & Careers",
+        members: "216,000+",
+        emoji: "☕",
+        desc: "One of the largest programming communities on Discord with active senior engineers reviewing resumes and answering coding questions daily.",
+        channels: ["#career-advice", "#resume-reviews", "#algorithms", "#general-coding"],
+        invite: "https://discord.gg/programming"
+      },
+      {
+        id: "python-discord",
+        code: "python",
+        name: "Python Discord",
+        category: "general",
+        catLabel: "Major Dev Hubs & Careers",
+        members: "428,000+",
+        emoji: "🐍",
+        desc: "The official Python Discord community featuring deep algorithmic problem-solving, code reviews, and structured career discussion rooms.",
+        channels: ["#career-discussion", "#code-review", "#algorithms-dsa", "#project-ideas"],
+        invite: "https://discord.gg/python"
+      },
+      {
+        id: "reactiflux",
+        code: "reactiflux",
+        name: "Reactiflux",
+        category: "general",
+        catLabel: "Major Dev Hubs & Careers",
+        members: "75,000+",
+        emoji: "⚛️",
+        desc: "Massive frontend and full-stack developer server featuring active hiring channels, portfolio reviews, and senior career advice rooms.",
+        channels: ["#jobs-advice", "#need-work", "#job-board", "#code-review"],
+        invite: "https://discord.gg/reactiflux"
+      },
+      {
+        id: "nextjs",
+        code: "nextjs",
+        name: "Next.js Community",
+        category: "general",
+        catLabel: "Major Dev Hubs & Careers",
+        members: "110,000+",
+        emoji: "▲",
+        desc: "The official Next.js and Vercel ecosystem server with active hiring channels, portfolio feedback, and full-stack architecture discussions.",
+        channels: ["#jobs", "#hire-me", "#showcase", "#fullstack-help"],
+        invite: "https://discord.gg/nextjs"
+      },
+      {
+        id: "typescript",
+        code: "typescript",
+        name: "TypeScript Community",
+        category: "general",
+        catLabel: "Major Dev Hubs & Careers",
+        members: "49,000+",
+        emoji: "🔷",
+        desc: "The central TypeScript hub for frontend and backend engineers. Great for diving deep into advanced type systems and interview riddles.",
+        channels: ["#jobs-and-hiring", "#type-challenges", "#code-reviews", "#general"],
+        invite: "https://discord.gg/typescript"
+      },
+      {
+        id: "angular",
+        code: "angular",
+        name: "Angular Community",
+        category: "general",
+        catLabel: "Major Dev Hubs & Careers",
+        members: "43,000+",
+        emoji: "🅰️",
+        desc: "The premier worldwide Angular engineering hub with dedicated job boards, enterprise architecture discussions, and mentoring channels.",
+        channels: ["#jobs", "#code-review", "#architecture", "#beginners"],
+        invite: "https://discord.gg/angular"
+      },
+      {
+        id: "devcord",
+        code: "devcord",
+        name: "devcord Web & Dev Hub",
+        category: "general",
+        catLabel: "Major Dev Hubs & Careers",
+        members: "46,000+",
+        emoji: "💻",
+        desc: "A friendly, high-caliber developer community focusing on web technologies, career growth, resume advice, and collaborative projects.",
+        channels: ["#career", "#critique-my-work", "#programming-help", "#showcase"],
+        invite: "https://discord.gg/devcord"
+      }
+    ];
+
+    let currentCategory = 'all';
+
+    function renderCards(list) {
+      const grid = document.getElementById('serversGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      grid.innerHTML = list.map(s => `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="server-avatar">${s.emoji}</div>
+                <div>
+                  <div class="server-name">${s.name}</div>
+                  <div class="server-cat">${s.catLabel} &bull; <span class="verified-pill">✔ HTTP 200 Live</span></div>
+                </div>
+              </div>
+              <div class="member-badge">
+                <span class="member-dot"></span>
+                ${s.members}
+              </div>
+            </div>
+            <p class="card-desc">${s.desc}</p>
+            <div class="invite-url-code">🔗 discord.gg/${s.code}</div>
+            <div class="channels-header">Target Channels:</div>
+            <div class="channels-list">
+              ${s.channels.map(c => `<span class="chan-tag">${c}</span>`).join('')}
+            </div>
+          </div>
+          <div class="card-actions">
+            <a href="${s.invite}" target="_blank" rel="noopener noreferrer" class="btn-join">
+              <span>🚀 Join Community</span>
+            </a>
+            <button class="btn-copy" onclick="copyInvite('${s.invite}', '${s.name}')" title="Copy Invite Link">
+              📋
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      filterCards();
+    }
+
+    function filterCards() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = SERVERS.filter(s => {
+        const matchesCat = (currentCategory === 'all') || (s.category === currentCategory);
+        const matchesQuery = !q || (
+          s.name.toLowerCase().includes(q) ||
+          s.desc.toLowerCase().includes(q) ||
+          s.catLabel.toLowerCase().includes(q) ||
+          s.channels.some(c => c.toLowerCase().includes(q))
+        );
+        return matchesCat && matchesQuery;
+      });
+      renderCards(filtered);
+    }
+
+    function copyInvite(url, name) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast(`Copied invite for ${name}!`);
+      }).catch(() => {
+        showToast(`Link: ${url}`);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Initial load
+    renderCards(SERVERS);
+  </script>
+</body>
+</html>
+
