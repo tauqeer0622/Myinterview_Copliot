@@ -6,6 +6,7 @@ platform controls, live visual browser login launchers, telemetry, and audit log
 
 import os
 import sys
+import time
 import hmac
 import hashlib
 import asyncio
@@ -734,9 +735,9 @@ class DashboardServer:
             return web.json_response({"error": "linkedin_engine not available"}, status=503, headers=CORS_HEADERS)
         try:
             import importlib
-            import linkedin_engine.scraper
-            importlib.reload(linkedin_engine.scraper)
-            count = await asyncio.to_thread(linkedin_engine.scraper.scraper.harvest_candidates, 10)
+            scraper_mod = importlib.import_module("linkedin_engine.scraper")
+            importlib.reload(scraper_mod)
+            count = await asyncio.to_thread(scraper_mod.scraper.harvest_candidates, 10)
             return web.json_response({"success": True, "new_leads_harvested": count}, headers=CORS_HEADERS)
         except Exception as e:
             return web.json_response({"error": str(e)}, status=500, headers=CORS_HEADERS)

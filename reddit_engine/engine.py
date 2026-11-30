@@ -98,7 +98,7 @@ class RedditEngine:
 
     def start(self):
         """Starts the background Reddit automation loop."""
-        if self.state == "running":
+        if self.state == "running" or (self._thread and self._thread.is_alive()):
             return
         self._stop_event.clear()
         self.state = "running"
@@ -113,6 +113,8 @@ class RedditEngine:
         self.state = "stopped"
         self.activity = "Stopping"
         self._stop_event.set()
+        if self._thread and self._thread.is_alive():
+            self._thread.join(timeout=5)
         controller.stop()
         self.activity = "Idle"
         if was_running:

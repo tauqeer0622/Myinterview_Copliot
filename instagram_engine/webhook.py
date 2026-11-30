@@ -30,7 +30,7 @@ logger = logging.getLogger("instagram_engine.webhook")
 
 class InstagramWebhookHandler:
     def __init__(self):
-        self.api_version = "v19.0"
+        self.api_version = "v27.0"
         self.graph_base = f"https://graph.facebook.com/{self.api_version}"
 
     def verify_challenge(self, mode: Optional[str], token: Optional[str], challenge: Optional[str]) -> Optional[str]:
@@ -50,16 +50,17 @@ class InstagramWebhookHandler:
         pattern = r"\b" + re.escape(kw) + r"\b"
         return bool(re.search(pattern, comment_text, re.IGNORECASE))
 
-    async def send_meta_dm(self, user_id: str, message_text: str) -> Tuple[bool, Optional[str]]:
-        """Sends an automated Direct Message to the user using the Meta Send API."""
+    async def send_meta_dm(self, user_id: str, message_text: str, comment_id: Optional[str] = None) -> Tuple[bool, Optional[str]]:
+        """Sends an automated Direct Message to the user using Meta's Private Reply API (by comment_id) or Send API."""
         if not config.page_access_token:
             return False, "INSTAGRAM_PAGE_ACCESS_TOKEN is not configured in .env"
 
         url = f"{self.graph_base}/me/messages"
         headers = {"Authorization": f"Bearer {config.page_access_token}"}
+        recipient = {"comment_id": comment_id} if comment_id else {"id": user_id}
         payload = {
-            "recipient": {"id": user_id},
-            "message": {"text": message_text},
+            "recipient": recipient,
+            "message": {"text": message_text.replace("\\n", "\n")},
         }
 
         try:
@@ -96,7 +97,7 @@ class InstagramWebhookHandler:
         except Exception as exc:
             return False, f"Reply exception: {str(exc)}"
 
-    async def process_payload(self, data: Dict[str, Any]) -> Dict[str, Any]:
+    async def process_payload(self, data: Dict[str, Any], force_dry_run: bool = False) -> Dict[str, Any]:
         """Processes an incoming Meta Webhook notification event."""
         processed_count = 0
         matched_count = 0
@@ -138,9 +139,9 @@ class InstagramWebhookHandler:
                 dm_text = config.auto_dm_text
 
                 # 3. Dry Run / Missing Token Handling
-                if config.dry_run or not config.page_access_token:
+                if force_dry_run or config.dry_run or not config.page_access_token:
                     status = "dry_run"
-                    err = "Dry-run mode active (or Page Access Token missing)"
+                    err = "Simulated test dry-run" if force_dry_run else "Dry-run mode active (or Page Access Token missing)"
                     record_auto_dm(
                         comment_id=comment_id,
                         user_id=user_id,
@@ -156,8 +157,8 @@ class InstagramWebhookHandler:
                     results.append({"comment_id": comment_id, "username": username, "status": "dry_run"})
                     continue
 
-                # 4. Live Meta Graph API Dispatch
-                success, err_msg = await self.send_meta_dm(user_id, dm_text)
+                # 4. Live Meta Graph API Dispatch (uses comment_id Private Reply API)
+                success, err_msg = await self.send_meta_dm(user_id, dm_text, comment_id=comment_id)
                 if success:
                     record_auto_dm(
                         comment_id=comment_id,
@@ -175,6 +176,9 @@ class InstagramWebhookHandler:
                     if config.public_reply_enabled:
                         await self.send_public_reply(comment_id)
                 else:
+                    is_ineligible = err_msg and ("invalid for a private reply" in err_msg.lower() or "(#100)" in err_msg)
+                    db_status = "not_eligible" if is_ineligible else "failed"
+                    log_lvl = "WARN" if is_ineligible else "ERROR"
                     record_auto_dm(
                         comment_id=comment_id,
                         user_id=user_id,
@@ -182,11 +186,11 @@ class InstagramWebhookHandler:
                         media_id=media_id,
                         comment_text=comment_text,
                         dm_text=dm_text,
-                        status="failed",
+                        status=db_status,
                         error_message=err_msg,
                     )
-                    add_log("ERROR", f"❌ Failed to dispatch Meta DM to @{username or user_id}: {err_msg}")
-                    results.append({"comment_id": comment_id, "username": username, "status": "failed", "error": err_msg})
+                    add_log(log_lvl, f"{'⚠️ Comment not eligible for private reply' if is_ineligible else '❌ Failed to dispatch Meta DM'} for @{username or user_id}: {err_msg}")
+                    results.append({"comment_id": comment_id, "username": username, "status": db_status, "error": err_msg})
 
         return {
             "processed": processed_count,
@@ -216,7 +220,7 @@ class InstagramWebhookHandler:
                 }
             ]
         }
-        return await self.process_payload(mock_payload)
+        return await self.process_payload(mock_payload, force_dry_run=True)
 
 
 webhook_handler = InstagramWebhookHandler()

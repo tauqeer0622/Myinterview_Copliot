@@ -1,12 +1,14 @@
+import os
 import asyncio
 from .browser_controller import DiscordBrowserController
 
 async def main():
+    profile_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "discord_engine", "browser_data")
     print("=" * 60)
     print("  Discord Persistent Login Helper")
     print("  This opens a real browser for you to log into Discord.")
     print("  Once logged in, cookies & credentials stay saved in:")
-    print("  d:\\Copilot\\browser_data\\discord_profile")
+    print(f"  {profile_dir}")
     print("=" * 60)
     
     controller = DiscordBrowserController()

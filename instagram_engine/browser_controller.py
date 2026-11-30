@@ -470,6 +470,17 @@ class InstagramBrowserController:
                     time.sleep(random.uniform(2.5, 4.0))
                     self._dismiss_popups()
 
+                # Verify post/reel page is available
+                try:
+                    pre_body = (self.page.inner_text("body") or "").lower()[:2500]
+                    if any(b in pre_body for b in ["sorry, this page isn't available", "page isn't available", "link you followed may be broken"]):
+                        err = f"Instagram post unavailable at {post_url}"
+                        add_log("WARN", err)
+                        record_comment(post_id, post_url, author, caption, comment_text, hashtag, "live", "failed", err)
+                        return {"success": False, "message": err, "error_type": "POST_UNAVAILABLE"}
+                except Exception:
+                    pass
+
                 # Dynamically extract real post author and caption if unknown
                 try:
                     if author == "creator" or not author:
@@ -620,6 +631,14 @@ class InstagramBrowserController:
                         except Exception:
                             pass
 
+                # Intercept Instagram comment creation network response
+                ig_comment_api = {}
+                def on_ig_comment_resp(res):
+                    if "/comments/" in res.url and "/add" in res.url:
+                        ig_comment_api["status"] = res.status
+
+                self.page.on("response", on_ig_comment_resp)
+
                 if not submitted:
                     # Fallback: direct Enter key on the comment box
                     try:
@@ -631,6 +650,10 @@ class InstagramBrowserController:
                         submitted = True
 
                 time.sleep(random.uniform(4.0, 6.0))
+                try:
+                    self.page.remove_listener("response", on_ig_comment_resp)
+                except Exception:
+                    pass
 
                 # Step D: STRICT SUBMISSION VERIFICATION
                 # 1. Check for rate limit / restriction toasts
@@ -666,7 +689,21 @@ class InstagramBrowserController:
                     record_comment(post_id, post_url, author, caption, comment_text, hashtag, "live", "failed", err)
                     return {"success": False, "message": err}
 
-                # Confirmed: textarea was cleared and no error banners appeared
+                # 3. Verify comment actually appeared in DOM or API returned 200
+                snippet = comment_text[:25].strip()
+                in_dom = False
+                try:
+                    in_dom = bool(snippet and snippet in (self.page.inner_text("body") or ""))
+                except Exception:
+                    pass
+
+                if not in_dom and ig_comment_api.get("status") != 200:
+                    err = f"Instagram comment was not confirmed in DOM or API on {post_url}."
+                    add_log("WARN", err)
+                    record_comment(post_id, post_url, author, caption, comment_text, hashtag, "live", "failed", err)
+                    return {"success": False, "message": err, "error_type": "UNVERIFIED_SUBMISSION"}
+
+                # Confirmed: comment rendered in DOM or API returned 200
                 add_log("SUCCESS", f"✅ Successfully posted comment under Instagram post by @{author}!")
                 record_comment(post_id, post_url, author, caption, comment_text, hashtag, "live", "success")
                 return {"success": True, "action": "comment_placed", "author": author, "comment": comment_text}

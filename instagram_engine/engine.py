@@ -55,7 +55,7 @@ class InstagramEngine:
 
     def start(self):
         """Starts the background Instagram automation worker thread."""
-        if self.state == "running":
+        if self.state == "running" or (self._thread and self._thread.is_alive()):
             return
         self._stop_event.clear()
         self.state = "running"

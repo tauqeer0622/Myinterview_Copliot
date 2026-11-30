@@ -2,8 +2,9 @@ import os
 import sys
 import time
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.stdout.reconfigure(line_buffering=True)
-sys.path.insert(0, 'd:/Copilot')
+sys.path.insert(0, BASE_DIR)
 from linkedin_engine.browser_controller import controller
 from linkedin_engine.database import add_log
 

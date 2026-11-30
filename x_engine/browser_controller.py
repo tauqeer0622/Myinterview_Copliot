@@ -736,6 +736,12 @@ class XBrowserController:
                     add_log("ERROR", f"X error toast: {toast_msg}")
                     return {"success": False, "mode": "live", "message": f"X error: {toast_msg}"}
 
+            # 4. Require positive CreateTweet 200 confirmation (prevent false-positive success)
+            if create_tweet_api.get("status") != 200 or not create_tweet_api.get("data"):
+                err_msg = f"CreateTweet API confirmation not received (status={create_tweet_api.get('status')})."
+                add_log("WARN", err_msg)
+                return {"success": False, "mode": "live", "message": err_msg, "error_type": "UNVERIFIED_SUBMISSION"}
+
             add_log("SUCCESS", f"✅ Successfully posted reply on X to tweet {tweet_id}!")
             return {"success": True, "mode": "live", "image_attached": image_attached}
 

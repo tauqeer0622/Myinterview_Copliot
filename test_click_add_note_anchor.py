@@ -1,8 +1,10 @@
+import os
 import sys
 import time
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.stdout.reconfigure(line_buffering=True)
-sys.path.insert(0, 'd:/Copilot')
+sys.path.insert(0, BASE_DIR)
 from linkedin_engine.browser_controller import controller
 
 controller.ensure_active(headless=False)
@@ -27,8 +29,9 @@ print("Add a note visible:", add_note_anchor.is_visible(), flush=True)
 add_note_anchor.click()
 time.sleep(2.0)
 
-page.screenshot(path="d:/Copilot/scratch_textarea_visible.png")
-print("Saved d:/Copilot/scratch_textarea_visible.png", flush=True)
+screenshot_path = os.path.join(BASE_DIR, "scratch_textarea_visible.png")
+page.screenshot(path=screenshot_path)
+print(f"Saved {screenshot_path}", flush=True)
 
 # Inspect textarea and send button
 form_info = page.evaluate("""() => {

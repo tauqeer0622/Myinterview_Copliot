@@ -690,6 +690,22 @@ class RedditBrowserController:
                     self.page.goto(nav_url, timeout=30000, wait_until="domcontentloaded")
                     time.sleep(2.0)
 
+                # Verify post is actually available (not deleted or removed)
+                try:
+                    pre_body = (self.page.inner_text("body") or "").lower()[:3000]
+                    if any(b in pre_body for b in [
+                        "sorry, this post was deleted",
+                        "this post has been removed",
+                        "sorry, this post was removed",
+                        "page not found",
+                    ]):
+                        err = f"Reddit post unavailable or removed at {nav_url}"
+                        add_log("WARN", err)
+                        record_comment(post_id, nav_url, author, post_text, comment_text, subreddit, keyword, "live", "failed", err)
+                        return {"success": False, "message": err, "error_type": "POST_UNAVAILABLE"}
+                except Exception:
+                    pass
+
                 # Step C: Focus the active text input strictly inside the comment composer
                 focused = False
                 try:
@@ -938,37 +954,33 @@ class RedditBrowserController:
                     pass
 
                 verified = False
-                for _ in range(3):
-                    time.sleep(1.2)
+                snippet = comment_text[:25].strip()
+                for attempt in range(4):
+                    time.sleep(1.5)
                     try:
-                        snippet = comment_text[:25].strip()
-                        verify_res = self.page.evaluate("""(args) => {
-                            const snippet = args.snippet;
-                            const submitted = args.submitted;
+                        in_dom = self.page.evaluate("""(snippet) => {
                             const bodyText = document.body ? document.body.innerText : '';
-                            if (bodyText.includes(snippet)) return true;
-                            if (submitted) {
-                                const composer = document.querySelector('shreddit-composer[name="content"], shreddit-composer, shreddit-comment-composer');
-                                if (composer && composer.shadowRoot) {
-                                    const ed = composer.shadowRoot.querySelector('[contenteditable="true"]');
-                                    if (!ed || ed.innerText.trim().length === 0) return true;
-                                }
-                                const ed2 = document.querySelector('shreddit-composer [contenteditable="true"], [contenteditable="true"]');
-                                if (!ed2 || ed2.innerText.trim().length === 0) return true;
-                            }
-                            return false;
-                        }""", {"snippet": snippet, "submitted": submitted})
-                        if verify_res:
+                            return !!(snippet && bodyText.includes(snippet));
+                        }""", snippet)
+                        if in_dom:
                             verified = True
                             break
+                        if attempt == 2:
+                            self.page.reload(timeout=25000, wait_until="domcontentloaded")
+                            time.sleep(2.0)
                     except Exception:
                         pass
 
-                if not submitted and not verified:
-                    err = f"Could not find or trigger active Comment button on {nav_url}"
-                    add_log("ERROR", err)
+                if not submitted or not verified:
+                    err = (
+                        f"Could not find or trigger active Comment button on {nav_url}"
+                        if not submitted
+                        else f"Comment submission could not be verified in DOM on {nav_url}"
+                    )
+                    err_type = "BUTTON_NOT_FOUND" if not submitted else "UNVERIFIED_SUBMISSION"
+                    add_log("WARN" if submitted else "ERROR", err)
                     record_comment(post_id, nav_url, author, post_text, comment_text, subreddit, keyword, "live", "failed", err)
-                    return {"success": False, "message": err, "error_type": "BUTTON_NOT_FOUND"}
+                    return {"success": False, "message": err, "error_type": err_type}
 
                 time.sleep(random.uniform(3.0, 5.0))
 

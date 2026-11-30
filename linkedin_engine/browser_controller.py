@@ -464,6 +464,17 @@ class LinkedInBrowserController:
                 self.page.goto(nav_url, timeout=40000, wait_until="domcontentloaded")
                 time.sleep(random.uniform(3.0, 5.0))
 
+                # Verify post is available
+                try:
+                    pre_body = (self.page.inner_text("body") or "").lower()[:2500]
+                    if any(b in pre_body for b in ["this post cannot be displayed", "page not found", "this content isn't available"]):
+                        err = f"LinkedIn post unavailable at {nav_url}"
+                        add_log("WARN", err)
+                        record_comment(post_id, nav_url, author, post_text, comment_text, keyword, "live", "failed", err)
+                        return {"success": False, "message": err, "error_type": "POST_UNAVAILABLE"}
+                except Exception:
+                    pass
+
                 # Human Reading Dwell Emulation (35s - 65s with natural micro-scrolls)
                 dwell_time = random.uniform(config.min_read_dwell_seconds, config.max_read_dwell_seconds)
                 add_log("INFO", f"Simulating reading post by {author} before commenting (dwell ~{int(dwell_time)}s)...")
@@ -566,6 +577,23 @@ class LinkedInBrowserController:
                     add_log("ERROR", f"🛑 CIRCUIT BREAKER: {err}")
                     record_comment(post_id, nav_url, author, post_text, comment_text, keyword, "live", "action_restricted", err)
                     return {"success": False, "message": err, "error_type": "ACTION_RESTRICTED"}
+
+                snippet = comment_text[:25].strip()
+                in_dom = False
+                for _ in range(3):
+                    try:
+                        if snippet and snippet in (self.page.inner_text("body") or ""):
+                            in_dom = True
+                            break
+                    except Exception:
+                        pass
+                    time.sleep(1.5)
+
+                if not in_dom:
+                    err = f"LinkedIn comment submission could not be verified in DOM on {nav_url}"
+                    add_log("WARN", err)
+                    record_comment(post_id, nav_url, author, post_text, comment_text, keyword, "live", "failed", err)
+                    return {"success": False, "message": err, "error_type": "UNVERIFIED_SUBMISSION"}
 
                 add_log("SUCCESS", f"✅ Successfully posted comment on LinkedIn post by {author}!")
                 record_comment(post_id, nav_url, author, post_text, comment_text, keyword, "live", "success")

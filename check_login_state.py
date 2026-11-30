@@ -2,8 +2,9 @@ import os
 import sys
 import time
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.stdout.reconfigure(line_buffering=True)
-sys.path.insert(0, 'd:/Copilot')
+sys.path.insert(0, BASE_DIR)
 from linkedin_engine.browser_controller import controller
 
 controller.ensure_active(headless=False)
@@ -16,8 +17,9 @@ time.sleep(3.0)
 
 print("Current URL:", page.url, flush=True)
 print("Page Title:", page.title(), flush=True)
-page.screenshot(path="d:/Copilot/scratch_profile_load.png")
-print("Saved d:/Copilot/scratch_profile_load.png", flush=True)
+screenshot_path = os.path.join(BASE_DIR, "scratch_profile_load.png")
+page.screenshot(path=screenshot_path)
+print(f"Saved {screenshot_path}", flush=True)
 
 # Print all buttons in main
 buttons = page.evaluate("""() => {
